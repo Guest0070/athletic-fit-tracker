@@ -1,0 +1,9 @@
+{
+  "name": "athletic-fit-accounts",
+  "main": "worker.js",
+  "compatibility_date": "2026-06-01",
+  "workers_dev": true,
+  "vars": { "ORIGINS": "https://guest0070.github.io" },
+  "d1_databases": [{ "binding": "DB", "database_name": "athletic-fit-accounts", "database_id": "676c0f6f-9f31-42e9-b57b-64f72ddbd8b2" }]
+  // PEPPER is a secret set on the Worker. If it changes, every password and recovery code stops working.
+}
