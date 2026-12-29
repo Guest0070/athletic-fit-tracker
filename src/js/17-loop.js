@@ -18,11 +18,14 @@ const lift=pace(x=>Math.sin(Math.PI*x)**.75*(1-.45*Math.exp(-(((x-.42)/.14)**2))
 function rep(e,id,t){const dn=d3&&Fig3D.down(id),A=dn?2100:1100,B=dn?1100:2100,H=350,x=t%(A+B+2*H);
  if(x<A)return[(dn?lower:lift)(x/A),dn?IN:OUT];if(x<A+H)return[1,'Pause'];if(x<A+H+B)return[1-(dn?lift:lower)((x-A-H)/B),dn?OUT:IN];return[0,'Reset']}
 function hold(t){const x=t%7000;return x<1600?[soft(x/1600),'Ease in']:x<5400?[1,'Hold and breathe']:[1-soft((x-5400)/1600),'Ease out']}
-function frame(t){const dt=Math.min(60,t-prev);prev=t;if(ui.tab==='film'||ui.tab==='fin'){(ui.tab==='film'?filmFrame:finFrame)(dt);return requestAnimationFrame(frame)}if(ui.tab==='site'){siteFrame(dt);return requestAnimationFrame(frame)}if(d3)place();const id=running()&&shownKey();if(d3&&yawTo!=null){const y=Fig3D.yaw(),d=yawTo-y;if(Math.abs(d)<.01){Fig3D.yaw(yawTo);yawTo=null}else Fig3D.yaw(y+d*Math.min(1,dt/130));if(!running())paint()}
+// Fast screens refresh 120 times a second; 60 looks the same and costs half. The slowest devices get a steady 30.
+// The big picture is only drawn while some of it can be seen.
+const inView=()=>{const h=$(inDock?'rf':'f3');if(!d3||!h)return true;const b=h.getBoundingClientRect();return b.bottom>0&&b.top<innerHeight};
+function frame(t){if(t-prev<(d3&&Fig3D.tier()>2?28:10.5))return requestAnimationFrame(frame);const dt=Math.min(60,t-prev);prev=t;if(d3){Fig3D.f++;if(Fig3D.tier()>1)document.body.classList.add('lite')}if(ui.tab==='film'||ui.tab==='fin'){(ui.tab==='film'?filmFrame:finFrame)(dt);return requestAnimationFrame(frame)}if(ui.tab==='site'){siteFrame(dt);return requestAnimationFrame(frame)}if(d3)place();if(d3&&queue.length){const n=queue.shift();if(n.isConnected){n.replaceChildren(Fig3D.thumb(n.dataset.th,EX[n.dataset.th]));if(!running())paint()}}const id=running()&&shownKey();if(d3&&yawTo!=null){const y=Fig3D.yaw(),d=yawTo-y;if(Math.abs(d)<.01){Fig3D.yaw(yawTo);yawTo=null}else Fig3D.yaw(y+d*Math.min(1,dt/130));if(!running())paint()}
  if(id){clock+=dt*(slow?.5:1);const e=EX[id],loop=d3&&Fig3D.loop(id);let cue='';
   if(loop)ph=(clock%(PER[e.p]||2000))/(PER[e.p]||2000);else if(e.g==='str')[ph,cue]=hold(clock);else if(LIFT.includes(e.k)&&!PER[e.p]&&!PER[id])[ph,cue]=rep(e,id,clock);else{const c=PER[e.p]||3400,x=(clock%c)/c;ph=(1-Math.cos(x*2*Math.PI))/2;if(e.k==='sec')cue='Hold and breathe'}
-  paint();const r=$('scrub');if(r)r.value=ph*100;const q=$('cue'),w=clock<2500?'Drag to turn':cue;if(q&&q.textContent!==w)q.textContent=w}
- if(d3&&queue.length){const n=queue.shift();if(n.isConnected){n.replaceChildren(Fig3D.thumb(n.dataset.th,EX[n.dataset.th]));if(!running())paint()}}requestAnimationFrame(frame)}
+  if(inView())paint();const r=$('scrub');if(r)r.value=ph*100;const q=$('cue'),w=clock<2500?'Drag to turn':cue;if(q&&q.textContent!==w)q.textContent=w}
+ requestAnimationFrame(frame)}
 // Puts the shared 3D canvas into the current screen and queues the small pictures.
 function mount(){if(!d3)return;const bm=$('bm');if(bm)bm.replaceChildren(Fig3D.map(glow()));inDock=docked();const h=$(inDock?'rf':'f3');if(h)h.append(Fig3D.el());queue=[...document.querySelectorAll('[data-th]')]}
 let grab=null;

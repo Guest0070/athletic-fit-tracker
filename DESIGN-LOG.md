@@ -25,3 +25,9 @@
 - The lifter is now a real man's anatomy: every muscle is its own mesh with its own fibre direction. Working muscles glow ice blue with light running along the fibres.
 - Each muscle's length is measured in every frame, so it thickens as it shortens and burns brighter on the way up than on the way down. Breathing, a slight sway, and lifts that slow at the hard point.
 - The figure always stands on a near-black navy stage (#07121e). Plate colours moved from the backgrounds to the big words, buttons and progress bar.
+
+**29 December 2026, liquid glass and speed**
+
+- Floating controls are glass pills: header, tab bar, rest timer, camera views and play bar. The chosen tab is a drop of glass that slides across. Chrome and Edge also bend the page at the rim. Content stays on solid surfaces so it reads well.
+- Over the 3D stage the glass is only tinted, never blurred, so it costs nothing while he moves. Slow devices and "reduce transparency" get solid pills.
+- Speed: a budget of pixels per frame, 60 frames a second at most, nothing drawn off screen, shadows taking turns, small pictures drawn without resizing the canvas, and 47% fewer triangles (the ones no movement ever shows, see tools/muscles/visible.py).

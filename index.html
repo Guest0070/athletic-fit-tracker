@@ -178,6 +178,40 @@ main:is([data-t=progress],[data-t=guide],[data-t=setup])>.card{margin:28px 0 0;p
 .nums{max-width:560px}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 56px;align-items:start}
 }
+/* Liquid glass: floating controls bend and blur what passes under them. The page itself stays solid.
+   Over the dark stage there is nothing to blur, so those pieces are only tinted, which costs nothing while he moves. */
+:root{--gl:light-dark(#ffffffa6,#20262ca8);--gs:light-dark(#fffffff2,#2b3036f5);--gi:light-dark(#fff,#ffffff80);--gj:light-dark(#ffffffb0,#ffffff30);--gd:light-dark(#0a16241f,#0006);
+--rim:inset 1.5px 1.5px 1px -.5px var(--gi),inset -1.5px -1.5px 1px -.5px var(--gj),inset 0 0 14px var(--gj),0 0 0 .5px var(--gd),0 10px 30px var(--gd);
+--rimd:inset 1.2px 1.2px 1px -.5px #ffffff9e,inset -1.2px -1.2px 1px -.5px #ffffff4d,inset 0 0 12px #ffffff1f;--spring:cubic-bezier(.3,1.45,.45,1)}
+.glass,#toast,.dock>div,.nv,.ahd{background:var(--gl);-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);box-shadow:var(--rim);border:0}
+.lens{backdrop-filter:var(--lens) blur(5px) saturate(1.6)!important}
+.lite :is(.glass,#toast,.dock>div,.nv,.ahd,.tabs){background:var(--gs);-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+@media(prefers-reduced-transparency:reduce){.glass,#toast,.dock>div,.nv,.ahd,.tabs{background:var(--bg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+.hero .ib,.views,.ctl{background:linear-gradient(160deg,#ffffff3d,#ffffff14 55%,#ffffff24);box-shadow:var(--rimd)}
+.views{border-radius:99px;padding:0 6px}.views button{border-radius:99px}
+.ctl{border-radius:99px;padding:5px;left:14px;right:14px;bottom:10px}.ctl input{margin:0 4px}.hint{bottom:70px}.studio .f3,.studio>svg{bottom:72px}
+/* the drop of glass that slides between choices */
+.blob{position:absolute;left:0;top:0;z-index:0;border-radius:99px;pointer-events:none;background:light-dark(#1d20231a,#ffffff26);box-shadow:var(--rim);transition:transform .5s var(--spring),width .5s var(--spring)}
+.tabs>button,.seg2>button{position:relative;z-index:1}.tabs>button{color:var(--ink)}
+.seg2{position:relative;border:0;border-radius:99px;overflow:visible;background:light-dark(#1d202312,#ffffff14);box-shadow:inset 0 1px 3px var(--gd);padding:4px}.seg2 button{border-radius:99px;min-height:44px}.seg2 button+button{border:0}.seg2 [aria-pressed=true]{background:none;color:var(--ink);font-weight:750}
+.seg2 .blob{background:light-dark(#fff,#ffffff2e)}.seg2:not(:has(.blob)) [aria-pressed=true]{background:light-dark(#fff,#ffffff2e)}
+.cta,.big:not(.line),.nv .go{box-shadow:inset 0 1.5px 1px -.5px #ffffff70,inset 0 -1.5px 1px -.5px #ffffff2e}
+.cta,.big,.nv button{border-radius:99px}.cta,.big,.alt,.ib,.ctl button{transition:transform .35s var(--spring)}:is(.cta,.big,.alt,.ib,.ctl button):active{transform:scale(.955)}
+#toast{border-radius:99px;color:var(--ink);padding:6px 6px 6px 22px}#toast button{border-radius:99px;background:var(--yel);color:var(--rub);padding:0 20px}
+@media(max-width:899px){.dock{background:none;border:0;padding:0 12px max(12px,env(safe-area-inset-bottom));pointer-events:none}.dock>div{pointer-events:auto;border-radius:34px;padding:6px;max-width:520px}.dock .tabs button{border-radius:28px;min-height:54px;align-content:center;padding:0}
+#timer{padding:6px 6px 10px 10px}#rf{border-radius:24px}.dock>div:has(>#next:not([hidden])){border-radius:36px}.dock .cta{border-radius:30px}}
+@media(max-width:899px){.tabs{position:relative}}
+/* landing header floats over the first picture, and turns to dark glass over the dark parts */
+.nv{transition:background-color .3s,color .3s}.nv.dk{background:linear-gradient(170deg,#ffffff38,#ffffff14 60%,#ffffff26);color:var(--ice);box-shadow:var(--rimd),0 10px 30px #0006}.nv.dk a{color:inherit}.nv.dk .go{background:var(--ice);color:var(--rub)}.nv.dk :focus-visible{outline-color:#fff}.lite .nv.dk{background:#1c2935}@media(prefers-reduced-transparency:reduce){.nv.dk{background:#1c2935!important}}
+.site{--hh:0px}.site section{scroll-margin-top:16px}.nv{top:max(8px,env(safe-area-inset-top));height:56px;margin:8px max(10px,calc(50% - 610px)) -64px;padding:0 6px 0 20px;border-radius:99px}.pin{padding-top:88px}
+@media(max-width:365px){.nv{padding:0 5px 0 14px;margin-inline:8px}}
+@media(max-width:899px) and (max-height:640px){.pin{padding-top:76px}}
+@media(min-width:900px){.pin{padding-block:88px 24px}
+.tabs,.tabs[hidden],.ahd{inset:10px max(20px,calc(50% - 610px)) auto;height:56px;border:0;border-radius:99px;padding:0 6px 0 24px;background:var(--gl);-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);box-shadow:var(--rim)}
+.tabs button,.tabs [aria-pressed=true]{min-height:44px;border:0;border-radius:99px}.tabs .gear{background:none}.tabs .gear[aria-pressed=true]{background:none;color:inherit}
+.dock>div{background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.dock>div:has(>#timer:not([hidden]),>#next:not([hidden])){background:var(--gs);border:0;border-radius:36px;box-shadow:var(--rim);padding:8px;margin-bottom:16px}#timer{padding:4px 6px 10px 10px}#rf{border-radius:24px}
+.split>.hero{border-radius:28px}.bar0{left:16px;right:16px;top:14px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <main id="main"></main>
@@ -753,7 +787,7 @@ pullup:'You start from straight arms|Chest comes toward the bar|Legs don’t kic
 const inEx=()=>ui.tab==='train'&&ui.open!=null&&!!cur();
 function render(){applyPlan();const x=inEx(),g=ui.tab==='play'&&G;if(ui.tab==='play'&&!G)ui.tab='train';$('main').innerHTML=g?playView():x?exView():{home,train,progress,guide,setup,plan,film,fin,site:siteView,account:accountView}[ui.tab]();document.querySelector('.dock').hidden=!!g||['account','film','fin','site'].includes(ui.tab);$('main').dataset.t=x?'ex':ui.tab;document.body.classList.toggle('sited',ui.tab==='site');document.body.classList.toggle('filming',ui.tab==='film');$('main').style.paddingBottom=g?'24px':'';if(g)setTimeout(tickG,0);document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===ui.tab));$('nav').hidden=x;$('next').hidden=!x;
  if(x){const l=slots(ui.day),n=l[l.findIndex(s=>s.i===ui.open)+1];$('next').textContent=n?'Next: '+EX[keyOf(n)].n:'Finish session'}
- popped=null;mount();paint();try{sessionStorage.setItem('afit-ui',JSON.stringify({...ui,on:ymd()}))}catch{}}
+ popped=null;mount();paint();glassUp();try{sessionStorage.setItem('afit-ui',JSON.stringify({...ui,on:ymd()}))}catch{}}
 let slow=false,popped=null;
 // Redraws the bar as the weight changes.
 const reload=w=>{const s=cur(),h=$('load');if(s&&h&&EX[keyOf(s)].x)h.innerHTML=loadPic(EX[keyOf(s)],w)};
@@ -817,16 +851,17 @@ const shoot=el=>{const o=stShot(el.dataset.stg,el.clientWidth,el.clientHeight);o
 // Leaves a copy of what is on the shared canvas in a stage, so it isn't blank once the canvas moves on.
 const keep=el=>{const c=Fig3D.el(),s=el.querySelector('.still');s.width=c.width;s.height=c.height;s.getContext('2d').drawImage(c,0,0);el.classList.add('has');el.dataset.sz=sizeOf(el)};
 function siteFrame(dt){const els=[...document.querySelectorAll('.stg')];if(!els.length)return;
- const ease=ms=>calm?1:1-Math.exp(-Math.max(0,dt)/ms),head=document.querySelector('.nv').offsetHeight,pin=document.querySelector('.pin'),sec=pin.parentElement,run=sec.offsetHeight-pin.offsetHeight;
+ const ease=ms=>calm?1:1-Math.exp(-Math.max(0,dt)/ms),head=0,pin=document.querySelector('.pin'),sec=pin.parentElement,run=sec.offsetHeight-pin.offsetHeight;
  SITE.hero+=((run>0?cl((head-sec.getBoundingClientRect().top)/run):1)-SITE.hero)*ease(90);SITE.load+=(SITE.kg/4-SITE.load)*ease(160);SITE.turn+=(TURN[SITE.mus]*RD-SITE.turn)*ease(170);
  if(Math.abs(SITE.kg/4-SITE.load)<.002)SITE.load=SITE.kg/4;
+ {const under=[...document.querySelectorAll('.site>section')].find(x=>x.getBoundingClientRect().bottom>36);document.querySelector('.nv').classList.toggle('dk',!!under?.matches('.sh,.sx,.sp,.sm'))}
  let act=null,best=1e9;const seen=els.filter(el=>{const r=el.getBoundingClientRect(),on=r.bottom>head&&r.top<innerHeight,d=Math.abs((r.top+r.bottom)/2-(innerHeight+head)/2);if(on&&d<best){best=d;act=el}return on});
  if(act?.dataset.stg==='ex'&&!SITE.grab)SITE.clock+=Math.max(0,dt);
  // Without WebGL every stage on screen gets the flat drawing.
  if(!d3){for(const el of seen){const n=el.dataset.stg,o=stShot(n,1,1),e=n==='muscles'?{p:'curl',m:FLAT[SITE.mus],l:''}:EX[o.id],k=n+o.id+o.p.toFixed(2)+SITE.mus,s=el.querySelector('svg');if(s.dataset.k!==k){s.dataset.k=k;s.innerHTML=draw(e,n==='muscles'?0:o.p)}}return}
  const idle=SITE.y===scrollY;SITE.y=scrollY;if(!act)return;
  const cv=Fig3D.el();
- if(act!==SITE.at||cv.parentElement!==act){const old=SITE.at;if(old&&old!==act&&cv.parentElement===old){keep(old);old.classList.remove('live')}act.append(cv);act.classList.add('live','has');SITE.at=act;SITE.key=''}
+ if(act!==SITE.at||cv.parentElement!==act){const old=SITE.at;if(old&&old!==act&&cv.parentElement===old){shoot(old);keep(old);old.classList.remove('live')}act.append(cv);act.classList.add('live','has');SITE.at=act;SITE.key=''}
  // Stages not reached yet get a first picture, one a frame while the page is still.
  const next=idle&&els.find(el=>el!==act&&el.dataset.sz!==sizeOf(el));if(next){shoot(next);keep(next);SITE.key=''}
  const key=JSON.stringify(stShot(act.dataset.stg,act.clientWidth,act.clientHeight))+sizeOf(act);if(key!==SITE.key){SITE.key=key;shoot(act)}}
@@ -977,6 +1012,30 @@ $('tadd').onclick=()=>{end+=30000;tick()};$('tstop').onclick=()=>{end=0;tick()};
 let restK=null;
 function tick(){const l=Math.ceil((end-Date.now())/1000);$('timer').hidden=!end||l<-5;document.body.classList.toggle('rest',!$('timer').hidden);if(end)$('tleft').textContent=l>0?mm(l):'Go'}
 setInterval(tick,500);
+// ---------- Liquid glass ----------
+// A drop of glass sits behind the chosen button and slides to the next one. Screens are redrawn on every tap, so it remembers where it was.
+const drops=new Map();
+function drop(box,id){const b=box.querySelector('[aria-pressed=true]');let d=box.querySelector('.blob');if(!b||!b.offsetWidth){d?.remove();drops.delete(id);return}
+ const at=[b.offsetLeft,b.offsetTop,b.offsetWidth,b.offsetHeight],was=drops.get(id),put=([x,y,w,h])=>{d.style.cssText+=`;transform:translate(${x}px,${y}px);width:${w}px;height:${h}px`};
+ const fresh=!d;if(fresh){d=document.createElement('i');d.className='blob';box.prepend(d);d.style.transition='none';put(was||at);d.offsetWidth;d.style.transition=''}
+ put(at);drops.set(id,at);
+ if(was&&was[0]!==at[0]&&!calm)d.animate([{scale:'1 1'},{scale:'1.12 .82',offset:.35},{scale:'.97 1.06',offset:.7},{scale:'1 1'}],{duration:480,easing:'ease-out'})}
+function dropAll(){drop($('nav'),'nav');document.querySelectorAll('.seg2').forEach((b,i)=>drop(b,ui.tab+i))}
+// In Chrome and Edge the edge of the glass also bends the page behind it, like a lens. Safari can't, and gets the blur alone.
+const LENS=!!navigator.userAgentData?.brands?.some(b=>b.brand==='Chromium');
+function lens(el,id){if(!LENS)return;const w=el.offsetWidth,h=el.offsetHeight;if(!w||!h||el.dataset.lens===w+'x'+h)return;el.dataset.lens=w+'x'+h;
+ // Red pushes sideways and green up or down, strongest at the rim. Half scale is plenty for something this smooth.
+ const c=document.createElement('canvas'),W=c.width=w>>1,H=c.height=h>>1,x=c.getContext('2d'),m=x.createImageData(W,H),r=Math.min(H/2,parseFloat(getComputedStyle(el).borderRadius)/2||0),E=9;
+ for(let j=0;j<H;j++)for(let i=0;i<W;i++){const px=i+.5-W/2,py=j+.5-H/2,qx=Math.abs(px)-(W/2-r),qy=Math.abs(py)-(H/2-r),a=Math.max(qx,0),b=Math.max(qy,0),l=Math.hypot(a,b),d=r-l-Math.min(Math.max(qx,qy),0),k=Math.max(0,1-Math.max(0,d)/E)**2;
+  let nx=l?a/l:qx>qy?1:0,ny=l?b/l:qx>qy?0:1;const o=(j*W+i)*4;m.data[o]=128-Math.sign(px)*nx*k*127;m.data[o+1]=128-Math.sign(py)*ny*k*127;m.data[o+2]=128;m.data[o+3]=255}
+ x.putImageData(m,0,0);let s=$('lenses');if(!s){document.body.insertAdjacentHTML('beforeend','<svg id="lenses" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>');s=$('lenses')}
+ $('lens-'+id)?.remove();s.insertAdjacentHTML('beforeend',`<filter id="lens-${id}" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="${c.toDataURL()}" x="0" y="0" width="${w}" height="${h}" result="m" preserveAspectRatio="none"/><feDisplacementMap in="SourceGraphic" in2="m" scale="46" xChannelSelector="R" yChannelSelector="G"/></filter>`);
+ el.style.setProperty('--lens',`url(#lens-${id})`);el.classList.add('lens')}
+function glassUp(){dropAll();const wide=innerWidth>=900,n=document.querySelector('.nv,.ahd');if(n)lens(n,'top');if(!document.querySelector('.dock').hidden)lens(wide?$('nav'):document.querySelector('.dock>div'),wide?'nav':'dock')}
+addEventListener('resize',()=>{drops.clear();document.querySelectorAll('.blob').forEach(b=>b.remove());document.querySelectorAll('.lens').forEach(e=>{e.classList.remove('lens');delete e.dataset.lens});glassUp()});
+document.fonts?.ready.then(()=>{document.querySelectorAll('.blob').forEach(b=>b.remove());drops.clear();glassUp()});
+// The rest timer makes the bar taller, so its lens has to be cut again.
+new ResizeObserver(()=>glassUp()).observe(document.querySelector('.dock>div'));
 // ---------- Animation ----------
 let clock=0,prev=0;
 // While resting, the figure moves into the timer bar whenever the big picture isn't on screen.
@@ -997,11 +1056,14 @@ const lift=pace(x=>Math.sin(Math.PI*x)**.75*(1-.45*Math.exp(-(((x-.42)/.14)**2))
 function rep(e,id,t){const dn=d3&&Fig3D.down(id),A=dn?2100:1100,B=dn?1100:2100,H=350,x=t%(A+B+2*H);
  if(x<A)return[(dn?lower:lift)(x/A),dn?IN:OUT];if(x<A+H)return[1,'Pause'];if(x<A+H+B)return[1-(dn?lift:lower)((x-A-H)/B),dn?OUT:IN];return[0,'Reset']}
 function hold(t){const x=t%7000;return x<1600?[soft(x/1600),'Ease in']:x<5400?[1,'Hold and breathe']:[1-soft((x-5400)/1600),'Ease out']}
-function frame(t){const dt=Math.min(60,t-prev);prev=t;if(ui.tab==='film'||ui.tab==='fin'){(ui.tab==='film'?filmFrame:finFrame)(dt);return requestAnimationFrame(frame)}if(ui.tab==='site'){siteFrame(dt);return requestAnimationFrame(frame)}if(d3)place();const id=running()&&shownKey();if(d3&&yawTo!=null){const y=Fig3D.yaw(),d=yawTo-y;if(Math.abs(d)<.01){Fig3D.yaw(yawTo);yawTo=null}else Fig3D.yaw(y+d*Math.min(1,dt/130));if(!running())paint()}
+// Fast screens refresh 120 times a second; 60 looks the same and costs half. The slowest devices get a steady 30.
+// The big picture is only drawn while some of it can be seen.
+const inView=()=>{const h=$(inDock?'rf':'f3');if(!d3||!h)return true;const b=h.getBoundingClientRect();return b.bottom>0&&b.top<innerHeight};
+function frame(t){if(t-prev<(d3&&Fig3D.tier()>2?28:10.5))return requestAnimationFrame(frame);const dt=Math.min(60,t-prev);prev=t;if(d3){Fig3D.f++;if(Fig3D.tier()>1)document.body.classList.add('lite')}if(ui.tab==='film'||ui.tab==='fin'){(ui.tab==='film'?filmFrame:finFrame)(dt);return requestAnimationFrame(frame)}if(ui.tab==='site'){siteFrame(dt);return requestAnimationFrame(frame)}if(d3)place();if(d3&&queue.length){const n=queue.shift();if(n.isConnected){n.replaceChildren(Fig3D.thumb(n.dataset.th,EX[n.dataset.th]));if(!running())paint()}}const id=running()&&shownKey();if(d3&&yawTo!=null){const y=Fig3D.yaw(),d=yawTo-y;if(Math.abs(d)<.01){Fig3D.yaw(yawTo);yawTo=null}else Fig3D.yaw(y+d*Math.min(1,dt/130));if(!running())paint()}
  if(id){clock+=dt*(slow?.5:1);const e=EX[id],loop=d3&&Fig3D.loop(id);let cue='';
   if(loop)ph=(clock%(PER[e.p]||2000))/(PER[e.p]||2000);else if(e.g==='str')[ph,cue]=hold(clock);else if(LIFT.includes(e.k)&&!PER[e.p]&&!PER[id])[ph,cue]=rep(e,id,clock);else{const c=PER[e.p]||3400,x=(clock%c)/c;ph=(1-Math.cos(x*2*Math.PI))/2;if(e.k==='sec')cue='Hold and breathe'}
-  paint();const r=$('scrub');if(r)r.value=ph*100;const q=$('cue'),w=clock<2500?'Drag to turn':cue;if(q&&q.textContent!==w)q.textContent=w}
- if(d3&&queue.length){const n=queue.shift();if(n.isConnected){n.replaceChildren(Fig3D.thumb(n.dataset.th,EX[n.dataset.th]));if(!running())paint()}}requestAnimationFrame(frame)}
+  if(inView())paint();const r=$('scrub');if(r)r.value=ph*100;const q=$('cue'),w=clock<2500?'Drag to turn':cue;if(q&&q.textContent!==w)q.textContent=w}
+ requestAnimationFrame(frame)}
 // Puts the shared 3D canvas into the current screen and queues the small pictures.
 function mount(){if(!d3)return;const bm=$('bm');if(bm)bm.replaceChildren(Fig3D.map(glow()));inDock=docked();const h=$(inDock?'rf':'f3');if(h)h.append(Fig3D.el());queue=[...document.querySelectorAll('[data-th]')]}
 let grab=null;

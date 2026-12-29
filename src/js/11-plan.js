@@ -69,7 +69,7 @@ pullup:'You start from straight arms|Chest comes toward the bar|Legs don’t kic
 const inEx=()=>ui.tab==='train'&&ui.open!=null&&!!cur();
 function render(){applyPlan();const x=inEx(),g=ui.tab==='play'&&G;if(ui.tab==='play'&&!G)ui.tab='train';$('main').innerHTML=g?playView():x?exView():{home,train,progress,guide,setup,plan,film,fin,site:siteView,account:accountView}[ui.tab]();document.querySelector('.dock').hidden=!!g||['account','film','fin','site'].includes(ui.tab);$('main').dataset.t=x?'ex':ui.tab;document.body.classList.toggle('sited',ui.tab==='site');document.body.classList.toggle('filming',ui.tab==='film');$('main').style.paddingBottom=g?'24px':'';if(g)setTimeout(tickG,0);document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===ui.tab));$('nav').hidden=x;$('next').hidden=!x;
  if(x){const l=slots(ui.day),n=l[l.findIndex(s=>s.i===ui.open)+1];$('next').textContent=n?'Next: '+EX[keyOf(n)].n:'Finish session'}
- popped=null;mount();paint();try{sessionStorage.setItem('afit-ui',JSON.stringify({...ui,on:ymd()}))}catch{}}
+ popped=null;mount();paint();glassUp();try{sessionStorage.setItem('afit-ui',JSON.stringify({...ui,on:ymd()}))}catch{}}
 let slow=false,popped=null;
 // Redraws the bar as the weight changes.
 const reload=w=>{const s=cur(),h=$('load');if(s&&h&&EX[keyOf(s)].x)h.innerHTML=loadPic(EX[keyOf(s)],w)};

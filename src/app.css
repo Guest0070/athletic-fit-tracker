@@ -169,4 +169,38 @@ main:is([data-t=progress],[data-t=guide],[data-t=setup])>.card{margin:28px 0 0;p
 .nums{max-width:560px}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 56px;align-items:start}
 }
+/* Liquid glass: floating controls bend and blur what passes under them. The page itself stays solid.
+   Over the dark stage there is nothing to blur, so those pieces are only tinted, which costs nothing while he moves. */
+:root{--gl:light-dark(#ffffffa6,#20262ca8);--gs:light-dark(#fffffff2,#2b3036f5);--gi:light-dark(#fff,#ffffff80);--gj:light-dark(#ffffffb0,#ffffff30);--gd:light-dark(#0a16241f,#0006);
+--rim:inset 1.5px 1.5px 1px -.5px var(--gi),inset -1.5px -1.5px 1px -.5px var(--gj),inset 0 0 14px var(--gj),0 0 0 .5px var(--gd),0 10px 30px var(--gd);
+--rimd:inset 1.2px 1.2px 1px -.5px #ffffff9e,inset -1.2px -1.2px 1px -.5px #ffffff4d,inset 0 0 12px #ffffff1f;--spring:cubic-bezier(.3,1.45,.45,1)}
+.glass,#toast,.dock>div,.nv,.ahd{background:var(--gl);-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);box-shadow:var(--rim);border:0}
+.lens{backdrop-filter:var(--lens) blur(5px) saturate(1.6)!important}
+.lite :is(.glass,#toast,.dock>div,.nv,.ahd,.tabs){background:var(--gs);-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+@media(prefers-reduced-transparency:reduce){.glass,#toast,.dock>div,.nv,.ahd,.tabs{background:var(--bg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+.hero .ib,.views,.ctl{background:linear-gradient(160deg,#ffffff3d,#ffffff14 55%,#ffffff24);box-shadow:var(--rimd)}
+.views{border-radius:99px;padding:0 6px}.views button{border-radius:99px}
+.ctl{border-radius:99px;padding:5px;left:14px;right:14px;bottom:10px}.ctl input{margin:0 4px}.hint{bottom:70px}.studio .f3,.studio>svg{bottom:72px}
+/* the drop of glass that slides between choices */
+.blob{position:absolute;left:0;top:0;z-index:0;border-radius:99px;pointer-events:none;background:light-dark(#1d20231a,#ffffff26);box-shadow:var(--rim);transition:transform .5s var(--spring),width .5s var(--spring)}
+.tabs>button,.seg2>button{position:relative;z-index:1}.tabs>button{color:var(--ink)}
+.seg2{position:relative;border:0;border-radius:99px;overflow:visible;background:light-dark(#1d202312,#ffffff14);box-shadow:inset 0 1px 3px var(--gd);padding:4px}.seg2 button{border-radius:99px;min-height:44px}.seg2 button+button{border:0}.seg2 [aria-pressed=true]{background:none;color:var(--ink);font-weight:750}
+.seg2 .blob{background:light-dark(#fff,#ffffff2e)}.seg2:not(:has(.blob)) [aria-pressed=true]{background:light-dark(#fff,#ffffff2e)}
+.cta,.big:not(.line),.nv .go{box-shadow:inset 0 1.5px 1px -.5px #ffffff70,inset 0 -1.5px 1px -.5px #ffffff2e}
+.cta,.big,.nv button{border-radius:99px}.cta,.big,.alt,.ib,.ctl button{transition:transform .35s var(--spring)}:is(.cta,.big,.alt,.ib,.ctl button):active{transform:scale(.955)}
+#toast{border-radius:99px;color:var(--ink);padding:6px 6px 6px 22px}#toast button{border-radius:99px;background:var(--yel);color:var(--rub);padding:0 20px}
+@media(max-width:899px){.dock{background:none;border:0;padding:0 12px max(12px,env(safe-area-inset-bottom));pointer-events:none}.dock>div{pointer-events:auto;border-radius:34px;padding:6px;max-width:520px}.dock .tabs button{border-radius:28px;min-height:54px;align-content:center;padding:0}
+#timer{padding:6px 6px 10px 10px}#rf{border-radius:24px}.dock>div:has(>#next:not([hidden])){border-radius:36px}.dock .cta{border-radius:30px}}
+@media(max-width:899px){.tabs{position:relative}}
+/* landing header floats over the first picture, and turns to dark glass over the dark parts */
+.nv{transition:background-color .3s,color .3s}.nv.dk{background:linear-gradient(170deg,#ffffff38,#ffffff14 60%,#ffffff26);color:var(--ice);box-shadow:var(--rimd),0 10px 30px #0006}.nv.dk a{color:inherit}.nv.dk .go{background:var(--ice);color:var(--rub)}.nv.dk :focus-visible{outline-color:#fff}.lite .nv.dk{background:#1c2935}@media(prefers-reduced-transparency:reduce){.nv.dk{background:#1c2935!important}}
+.site{--hh:0px}.site section{scroll-margin-top:16px}.nv{top:max(8px,env(safe-area-inset-top));height:56px;margin:8px max(10px,calc(50% - 610px)) -64px;padding:0 6px 0 20px;border-radius:99px}.pin{padding-top:88px}
+@media(max-width:365px){.nv{padding:0 5px 0 14px;margin-inline:8px}}
+@media(max-width:899px) and (max-height:640px){.pin{padding-top:76px}}
+@media(min-width:900px){.pin{padding-block:88px 24px}
+.tabs,.tabs[hidden],.ahd{inset:10px max(20px,calc(50% - 610px)) auto;height:56px;border:0;border-radius:99px;padding:0 6px 0 24px;background:var(--gl);-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);box-shadow:var(--rim)}
+.tabs button,.tabs [aria-pressed=true]{min-height:44px;border:0;border-radius:99px}.tabs .gear{background:none}.tabs .gear[aria-pressed=true]{background:none;color:inherit}
+.dock>div{background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.dock>div:has(>#timer:not([hidden]),>#next:not([hidden])){background:var(--gs);border:0;border-radius:36px;box-shadow:var(--rim);padding:8px;margin-bottom:16px}#timer{padding:4px 6px 10px 10px}#rf{border-radius:24px}
+.split>.hero{border-radius:28px}.bar0{left:16px;right:16px;top:14px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

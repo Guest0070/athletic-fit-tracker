@@ -29,16 +29,17 @@ const shoot=el=>{const o=stShot(el.dataset.stg,el.clientWidth,el.clientHeight);o
 // Leaves a copy of what is on the shared canvas in a stage, so it isn't blank once the canvas moves on.
 const keep=el=>{const c=Fig3D.el(),s=el.querySelector('.still');s.width=c.width;s.height=c.height;s.getContext('2d').drawImage(c,0,0);el.classList.add('has');el.dataset.sz=sizeOf(el)};
 function siteFrame(dt){const els=[...document.querySelectorAll('.stg')];if(!els.length)return;
- const ease=ms=>calm?1:1-Math.exp(-Math.max(0,dt)/ms),head=document.querySelector('.nv').offsetHeight,pin=document.querySelector('.pin'),sec=pin.parentElement,run=sec.offsetHeight-pin.offsetHeight;
+ const ease=ms=>calm?1:1-Math.exp(-Math.max(0,dt)/ms),head=0,pin=document.querySelector('.pin'),sec=pin.parentElement,run=sec.offsetHeight-pin.offsetHeight;
  SITE.hero+=((run>0?cl((head-sec.getBoundingClientRect().top)/run):1)-SITE.hero)*ease(90);SITE.load+=(SITE.kg/4-SITE.load)*ease(160);SITE.turn+=(TURN[SITE.mus]*RD-SITE.turn)*ease(170);
  if(Math.abs(SITE.kg/4-SITE.load)<.002)SITE.load=SITE.kg/4;
+ {const under=[...document.querySelectorAll('.site>section')].find(x=>x.getBoundingClientRect().bottom>36);document.querySelector('.nv').classList.toggle('dk',!!under?.matches('.sh,.sx,.sp,.sm'))}
  let act=null,best=1e9;const seen=els.filter(el=>{const r=el.getBoundingClientRect(),on=r.bottom>head&&r.top<innerHeight,d=Math.abs((r.top+r.bottom)/2-(innerHeight+head)/2);if(on&&d<best){best=d;act=el}return on});
  if(act?.dataset.stg==='ex'&&!SITE.grab)SITE.clock+=Math.max(0,dt);
  // Without WebGL every stage on screen gets the flat drawing.
  if(!d3){for(const el of seen){const n=el.dataset.stg,o=stShot(n,1,1),e=n==='muscles'?{p:'curl',m:FLAT[SITE.mus],l:''}:EX[o.id],k=n+o.id+o.p.toFixed(2)+SITE.mus,s=el.querySelector('svg');if(s.dataset.k!==k){s.dataset.k=k;s.innerHTML=draw(e,n==='muscles'?0:o.p)}}return}
  const idle=SITE.y===scrollY;SITE.y=scrollY;if(!act)return;
  const cv=Fig3D.el();
- if(act!==SITE.at||cv.parentElement!==act){const old=SITE.at;if(old&&old!==act&&cv.parentElement===old){keep(old);old.classList.remove('live')}act.append(cv);act.classList.add('live','has');SITE.at=act;SITE.key=''}
+ if(act!==SITE.at||cv.parentElement!==act){const old=SITE.at;if(old&&old!==act&&cv.parentElement===old){shoot(old);keep(old);old.classList.remove('live')}act.append(cv);act.classList.add('live','has');SITE.at=act;SITE.key=''}
  // Stages not reached yet get a first picture, one a frame while the page is still.
  const next=idle&&els.find(el=>el!==act&&el.dataset.sz!==sizeOf(el));if(next){shoot(next);keep(next);SITE.key=''}
  const key=JSON.stringify(stShot(act.dataset.stg,act.clientWidth,act.clientHeight))+sizeOf(act);if(key!==SITE.key){SITE.key=key;shoot(act)}}
