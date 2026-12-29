@@ -186,16 +186,20 @@ function init(){
  uni.mT.value=tex.mus;const m=[skin(tex.body,tex.bodyN,1),skin(tex.head,tex.headN,0)];
  const bones=B.bones.map(()=>new T.Bone()),root=new T.Group();bones.forEach(b=>root.add(b));const inv=B.bones.map(n=>new T.Matrix4().makeTranslation(-J[n].x,-J[n].y,-J[n].z));
  body=new T.SkinnedMesh(geo,m);body.frustumCulled=false;body.castShadow=body.receiveShadow=true;scene.add(root);scene.add(body);body.bind(new T.Skeleton(bones,inv),new T.Matrix4());B.bones.forEach((n,i)=>bone[n].o=bones[i]);
- const M=(c,r,me)=>new T.MeshStandardMaterial({color:lin(c),roughness:r,metalness:me});mats={pad:M('#2b2f33',.7,0),steel:M('#c6cbd0',.28,.75),bumpA:M('#a8140b',.6,0),bumpB:M('#123c96',.6,0),iron:M('#17181a',.62,.25),pink:M('#3a3f44',.5,.35),sun:M('#ffc64d',.5,.1),mat:M('#1c4aa8',.95,0),rub:M('#1d2023',.75,.1)};ok=true}
+ const M=(c,r,me)=>new T.MeshStandardMaterial({color:lin(c),roughness:r,metalness:me});mats={pad:M('#2b2f33',.7,0),steel:M('#c6cbd0',.28,.75),bumpA:M('#a8140b',.6,0),bumpB:M('#123c96',.6,0),bumpC:M('#d99a06',.6,0),bumpD:M('#0f6a3c',.6,0),iron:M('#17181a',.62,.25),pink:M('#3a3f44',.5,.35),sun:M('#ffc64d',.5,.1),mat:M('#1c4aa8',.95,0),rub:M('#1d2023',.75,.1)};ok=true}
 const add=(g,m,p=gear)=>{const o=new T.Mesh(g,m);o.castShadow=o.receiveShadow=true;p.add(o);return o};
 const yv=V(0,1,0);
 const rod=(r,m,p)=>add(new T.CylinderGeometry(r,r,1,18),m,p),put=(o,a,b)=>{const d=b.clone().sub(a),l=d.length();o.position.copy(a).addScaledVector(d,.5);o.scale.set(1,Math.max(.01,l),1);o.quaternion.setFromUnitVectors(yv,d.normalize())};
 const still=(a,b,r,m)=>{const o=rod(r,m);put(o,a,b);return o};
 function rbox(w,h,d,r){const s=new T.Shape(),x=w/2-r,y=h/2-r;s.absarc(x,y,r,0,Math.PI/2);s.absarc(-x,y,r,Math.PI/2,Math.PI);s.absarc(-x,-y,r,Math.PI,Math.PI*1.5);s.absarc(x,-y,r,Math.PI*1.5,Math.PI*2);const g=new T.ExtrudeGeometry(s,{depth:d-2,bevelEnabled:true,bevelSize:1,bevelThickness:1,bevelSegments:3,curveSegments:6});g.translate(0,0,-(d-2)/2);return g}
-function barbell(big,len=172){const g=new T.Group();gear.add(g);const b=add(new T.CylinderGeometry(1.4,1.4,len,16),mats.steel,g);b.rotation.x=Math.PI/2;for(const s of[1,-1])for(const[z,r,w,m]of[[len/2-22,big?22.5:16.5,4,mats.bumpA],[len/2-17.500,big?17:12.5,3,mats.bumpB],[len/2-13,3,4,mats.steel]]){const p=add(new T.CylinderGeometry(r,r,w,40),m,g);p.rotation.x=Math.PI/2;p.position.z=s*z}return g}
+// A real plate shape: raised rim, sunken face and a hub. Each ring is doubled so the edges stay crisp.
+const plateGeo=(R,w)=>{const a=w/2,b=a*.45,p=[[2.4,-a],[6.2,-a],[6.8,-b],[R*.79,-b],[R*.85,-a],[R*.97,-a],[R,-a*.8],[R,a*.8],[R*.97,a],[R*.85,a],[R*.79,b],[6.8,b],[6.2,a],[2.4,a]];return new T.LatheGeometry(p.flatMap(q=>[new T.Vector2(...q),new T.Vector2(...q)]),56)};
+let FILM=false,ring=[],flock;
+function barbell(big,len=172){const g=new T.Group();gear.add(g);if(FILM)len=196;const b=add(new T.CylinderGeometry(1.4,1.4,len,16),mats.steel,g);b.rotation.x=Math.PI/2;const L=FILM?[[62,22.5,6,mats.bumpA],[69,22.5,5.4,mats.bumpB],[75.5,22.5,5,mats.bumpC],[81.500,22.5,4.6,mats.bumpD]]:[[len/2-22,big?22.5:16.5,4.6,mats.bumpA],[len/2-16.800,big?17:12.5,3.6,mats.bumpB]];
+ for(const s of[1,-1]){for(const z of FILM?[57]:[len/2-13]){const c=add(new T.CylinderGeometry(3,3,4,24),mats.steel,g);c.rotation.x=Math.PI/2;c.position.z=s*z}if(FILM){const v=add(new T.CylinderGeometry(2.3,2.3,38,20),mats.steel,g);v.rotation.x=Math.PI/2;v.position.z=s*79}L.forEach(([z,r,w,m],i)=>{const p=add(plateGeo(r,w),m,g);p.rotation.x=Math.PI/2;p.position.z=s*z;if(FILM)ring.push([p,s,z,i])})}return g}
 function dumbbell(){const g=new T.Group();gear.add(g);add(new T.CylinderGeometry(1.6,1.6,14,14),mats.steel,g);for(const s of[1,-1]){const h=add(new T.CylinderGeometry(5.6,5.6,7,6),mats.iron,g);h.position.y=s*9.500;const c=add(new T.CylinderGeometry(3.6,3.6,.8,20),mats.pink,g);c.position.y=s*13.300}return g}
 function build(e,k){
- if(gear){scene.remove(gear);gear.traverse(o=>o.geometry&&o.geometry.dispose())}gear=new T.Group();scene.add(gear);dyn=[];const q=k.q||[],mid=()=>out.grip.L.clone().add(out.grip.R).multiplyScalar(.5),cabs=q.filter(x=>x[0]==='cab');
+ ring=[];if(gear){scene.remove(gear);gear.traverse(o=>o.geometry&&o.geometry.dispose())}gear=new T.Group();scene.add(gear);dyn=[];const q=k.q||[],mid=()=>out.grip.L.clone().add(out.grip.R).multiplyScalar(.5),cabs=q.filter(x=>x[0]==='cab');
  for(const x of q){const[t,a,b,c,d,w,zc=0]=x;
   if(t==='pad'){const l=Math.hypot(c-a,d-b),o=add(rbox(l,8,w||30,3),mats.pad);o.position.set((a+c)/2,(b+d)/2,zc);o.rotation.z=Math.atan2(d-b,c-a);
    const flat=Math.abs(d-b)<Math.abs(c-a)*1.2;if(flat)for(const f of l>50?[.2,.8]:[.5]){const X=mix(a,c,f),Y=mix(b,d,f)-4;still(V(X,1.5,zc),V(X,Y,zc),2.4,mats.steel);still(V(X,2,zc-(w||30)*.55),V(X,2,zc+(w||30)*.55),2,mats.rub)}else{const lo=b<d?[a,b]:[c,d],hi=b<d?[c,d]:[a,b];still(V(lo[0]-5,lo[1]-6,0),V(mix(lo[0],hi[0],.6)-5,mix(lo[1],hi[1],.6),0),2,mats.steel)}}
@@ -245,5 +249,14 @@ window.Fig3D={P3,az:id=>((P3[id]||P3[(window.EXP||{})[id]]||{}).az||38)*rad,load
  // Front and back of the body, greyed out, with each muscle lit by how much it was trained (0 to 1).
  map(w){const k=TH.map(t=>(w[t]||0).toFixed(2)).join();if(mapC&&mapK===k)return mapC;use('map',{p:'map',m:'',l:'',g:''});uni.uG.value=1;floor.visible=false;TH.forEach((t,g)=>uni.mA.value[g/3|0].setComponent(g%3,w[t]||0));
   const c=document.createElement('canvas');c.width=680;c.height=600;const x=c.getContext('2d');[0,Math.PI].forEach((y,i)=>{shot(340,600,1,0,0,y,1);x.drawImage(ren.domElement,i*340,0)});floor.visible=true;key=null;mapK=k;return mapC=c},
+ // One film frame with a free camera. load slides the plates on, rain fills the air with plates.
+ film(o,w,h){if(!w||!h)return;const k='f:'+o.id;if(key!==k){FILM=true;key=null;use(o.id,o.e);FILM=false;key=k}uni.uG.value=o.grey||0;if(o.mus)TH.forEach((t,g)=>uni.mA.value[g/3|0].setComponent(g%3,o.mus[t]||0));
+  const N=4;for(const[p,s,z,i]of ring){const a=Math.min(1,Math.max(0,(o.load??1)*N-i)),q=1-(1-a)**3;p.visible=a>0;p.position.z=s*(z+(1-q)*190);p.rotation.y=(1-q)*5}
+  if(o.rain!=null&&!flock){flock=new T.Group();const m=[mats.bumpA,mats.bumpB,mats.bumpC,mats.bumpD,mats.iron],g=[plateGeo(22.5,6),plateGeo(15,5),plateGeo(10,4)];for(let i=0;i<34;i++){const x=new T.Mesh(g[i%3],m[i%5]);x.userData=[i*2.399,95+(i*47%150),(i*83%100)/100,.5+(i*31%10)/14];flock.add(x)}scene.add(flock)}
+  if(flock){flock.visible=o.rain!=null;if(flock.visible)for(const x of flock.children){const[a,r,y,v]=x.userData;x.position.set(Math.cos(a)*r,330-((y+o.rain*v*.32)%1)*400,Math.sin(a)*r);x.rotation.set(o.rain*v*2+a,a*3+o.rain*v,0);x.scale.setScalar(Math.max(.001,Math.min(1,(x.position.y-60)/45)))}}
+  floor.visible=o.floor!==0;const sx=w>=900?(o.side??.17):0,sy=w>=900?0:(o.up??.07);cam.setViewOffset(w,h,-sx*w,sy*h,w,h);const pr=Math.min(w>900?1.5:1.8,window.devicePixelRatio||1);
+  if(o.fit)shot(w,h,pr,o.p,o.t,o.yaw||0,w<h?1.3:1.25);
+  else{if(w!==W||h!==Hh||ren.getPixelRatio()!==pr){W=w;Hh=h;ren.setPixelRatio(pr);ren.setSize(w,h,false)}apply(o.p,o.t||0);const A=w/h,D=o.dist*(A<1?Math.min(1.5,.62/A):1),c=V(0,o.ty,0);cam.fov=o.fov;cam.aspect=A;cam.position.set(Math.cos(o.el)*Math.sin(o.az)*D,Math.max(6,o.ty+Math.sin(o.el)*D),Math.cos(o.el)*Math.cos(o.az)*D);cam.lookAt(c);cam.updateProjectionMatrix();ren.render(scene,cam);cam.fov=27}
+  if(flock)flock.visible=false;floor.visible=true;cam.clearViewOffset()},
  low(id,e,p,t=0){use(id,e);apply(p,t);body.updateMatrixWorld(true);scene.updateMatrixWorld(true);body.skeleton.update();let m=1e9,w;const v=V();for(let i=0;i<B.n;i++){v.fromBufferAttribute(geo.attributes.position,i);body.boneTransform(i,v);if(v.y<m){m=v.y;w=B.bones[geo.attributes.skinIndex.getX(i)]}}return[+m.toFixed(1),w]}};
 })();

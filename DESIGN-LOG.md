@@ -6,3 +6,9 @@
 - Typeface: Mona Sans, stretched to 125% for headings and numbers, like the lettering cast into plates.
 - Signature: the barbell. The day fills up as plates on a bar, and each weight is drawn with the plates to load.
 - Motion: finished plates slide onto the bar, plates load as the weight changes, and the lifter shows each exercise. All of it except the lifter stops under reduced motion.
+
+**29 December 2026, opening film and big moments**
+
+- A scroll-driven 3D opening for new visitors (replay it in Settings, or open the site with `#intro` when signed in): deadlift, plates loading, muscles lighting up, exercise cuts, falling plates.
+- In the app: a plate wipe when a workout starts, a slam for a new best, and a 3D finish with the total weight lifted.
+- All of it is skipped or stilled under reduced motion.
