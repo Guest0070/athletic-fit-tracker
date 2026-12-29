@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Athletic fit tracker</title>
-<meta name="description" content="Five-day gym workout tracker with 3D exercise demos, guided warm-ups and your own account.">
+<meta name="description" content="Gym workout tracker that fits your goal and body, with 3D exercise demos and your own account.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline';style-src 'self' 'unsafe-inline';img-src 'self' data: blob:;font-src 'self';connect-src 'self' https://athletic-fit-accounts.guest0070.workers.dev;manifest-src 'self';base-uri 'none';form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#15131d" media="(prefers-color-scheme:dark)">
 <meta name="apple-mobile-web-app-title" content="Athletic fit"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png">
@@ -59,7 +59,10 @@ ol{margin:0;padding-left:20px}ol li{padding:5px 0}.ck{margin:0;padding:0;list-st
 .card>p+p{margin-top:10px}.card>h2+*{margin-top:10px}
 .bm{min-height:120px}.bm canvas{display:block;width:100%;max-width:400px;margin:auto}.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}.chips span{background:var(--up);border-radius:20px;padding:4px 14px;font-size:15px}.mus .small{text-align:center}
 .rec{display:grid;grid-template-columns:minmax(0,1fr) auto 50px;gap:10px;align-items:baseline;padding:12px 0;font-size:15px}.rec+.rec{border-top:1px solid var(--line)}.rec b{font-weight:600}.rec small{font-size:14px;color:var(--soft);text-align:right}
-.acct{text-align:center}.acct .hero{height:230px;margin-top:0}.acct h1{margin:22px 0 6px}.acct form{text-align:left;margin-top:16px}label[for]{display:block;font-weight:600;font-size:15px;margin:12px 0 6px}.acct form .small{margin-top:6px}.note{min-height:24px;margin:12px 0;font-weight:600}.links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px;margin:12px 0}.links button{font-weight:600;color:var(--vio);padding:0 6px}.rcode{font:700 22px/1.5 ui-monospace,monospace;background:var(--card);border-radius:20px;padding:18px 10px;margin:20px 0 12px;user-select:all;overflow-wrap:anywhere}.cta:disabled{opacity:.6}
+.ask{display:flex;align-items:center;width:100%;background:var(--tw);border-radius:24px;padding:14px 18px;margin-top:16px}.ask>span{flex:1}.ask b,.ask span span{display:block;line-height:1.35}.ask span span{font-size:15px}.ask svg{width:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bmi{display:flex;align-items:center;gap:16px}.bmi strong{font-size:44px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums}.bmi span>*{display:block;line-height:1.35}.scale{position:relative;display:flex;gap:3px;margin:16px 0 14px}.scale i{height:10px;border-radius:5px;background:var(--ts)}.scale i:nth-child(2){background:light-dark(#8fd6b4,#3d8a6c)}.scale i:nth-child(3){background:light-dark(#ffd08a,#8a6630)}.scale i:nth-child(4){background:light-dark(#f7b29a,#8f4d38)}.scale u{position:absolute;top:-4px;width:6px;height:18px;border-radius:3px;background:var(--ink);box-shadow:0 0 0 3px var(--card);transform:translateX(-50%)}#pb p+p{margin-top:8px}
+.goal{display:grid;grid-template-columns:84px minmax(0,1fr) 32px;gap:14px;align-items:center;width:100%;padding:10px;margin-top:10px;border-radius:26px;background:var(--card);border:2px solid transparent}.goal b{display:block;font-size:17px;line-height:1.3}.goal span span{display:block;font-size:14px;line-height:1.4;color:var(--soft)}.goal em{display:inline-block;font-style:normal;font-size:13px;font-weight:600;background:var(--ta);border-radius:10px;padding:1px 9px;margin:2px 0}.goal[aria-pressed=true]{border-color:var(--vio)}.goal:disabled{opacity:.55;cursor:default}.dot{width:30px;height:30px;border-radius:50%;background:var(--up);display:grid;place-items:center}.dot svg{width:16px;fill:none;stroke:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.goal[aria-pressed=true] .dot{background:var(--vio)}.goal[aria-pressed=true] .dot svg{stroke:var(--bg)}.note{min-height:24px;margin:12px 0;font-weight:600}
+.acct{text-align:center}.acct .hero{height:230px;margin-top:0}.acct h1{margin:22px 0 6px}.acct form{text-align:left;margin-top:16px}label[for]{display:block;font-weight:600;font-size:15px;margin:12px 0 6px}.acct form .small{margin-top:6px}.links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px;margin:12px 0}.links button{font-weight:600;color:var(--vio);padding:0 6px}.rcode{font:700 22px/1.5 ui-monospace,monospace;background:var(--card);border-radius:20px;padding:18px 10px;margin:20px 0 12px;user-select:all;overflow-wrap:anywhere}.cta:disabled{opacity:.6}
 @media(max-width:365px){.card{padding:16px 12px}.set{gap:5px;grid-template-columns:14px minmax(0,1fr) minmax(0,1fr) 44px}.set.one{grid-template-columns:14px minmax(0,1fr) 44px}.tick{width:44px}.num{grid-template-columns:24px minmax(0,1fr) 24px}}
 #toast{position:fixed;left:16px;right:16px;top:max(16px,env(safe-area-inset-top));max-width:528px;margin:auto;z-index:5;background:var(--ink);color:var(--bg);border-radius:28px;padding:8px 8px 8px 20px;display:flex;align-items:center;gap:10px;font-weight:600}#toast span{flex:1}#toast button{background:var(--bg);color:var(--ink);border-radius:22px;padding:0 18px}
 .dock{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:8px 16px max(8px,env(safe-area-inset-bottom));z-index:2}.dock>div{max-width:528px;margin:auto}
@@ -254,24 +257,75 @@ hiit:M('Bike intervals','bike','cardio','','min',0,'quad',['3 minutes easy to wa
 erg:M('Rowing machine','erg','cardio','bar0','min',0,'back quad',['Push with your legs first.','Then lean back and pull to your ribs.','Return: arms, body, legs.'],'Pulling with the arms first.')
 };
 EX.farmer.u='sec';
-const PLAN={
-1:['Upper','bench 4 6 8|csrow 3 8 12|arnold 3 8 12|wpull 3 10 12|curl 2 10 12|pushdown 2 12 15','decl 3 12 20','walk 1 15 15'],
-2:['Lower','squat 4 6 8|rdl 3 8 10|lcurl 3 12 15|abduct 3 12 15|calf 3 12 15','plank 3 30 45','bike 1 10 10'],
-4:['Push','ibench 3 8 10|pecdeck 3 12 15|lhfly 3 12 15|clateral 4 12 15|ohext 3 12 15','lraise 3 10 12','hiit 1 18 18'],
-5:['Pull','cpull 3 8 12|crow 3 10 12|hyper 3 10 12|facepull 3 12 15|preacher 3 10 12|hammer 2 12 15|farmer 3 30 45','splank 2 20 40','walk 1 20 20'],
-6:['Legs','legpress 4 10 12|bulgar 3 8 10|legext 3 12 15|lcurl 3 12 15|adduct 3 12 15|calf 3 12 15','decl 3 12 20','bike 1 10 10']};
-// Warm-up slots are numbered from 100 and stretches from 200, so saved lift logs keep their places.
-const WARM={1:'wwalk 1 5|armc 1 10|apart 2 12|catcow 1 8',2:'wbike 1 5|legsw 1 10|wsquat 2 10|wbridge 1 12',4:'wwalk 1 5|armc 1 10|apart 2 12|wpush 1 8',5:'wwalk 1 5|jack 1 20|catcow 1 8|apart 2 12',6:'wbike 1 5|legsw 1 10|wlunge 1 6|wbridge 1 12'};
-const STR={1:'schest child stri',2:'squad sham scalf',4:'schest stri cobra',5:'child schest knee',6:'squad sham hipf knee scalf'};
-// Lifts are numbered from 20 since the trainer's exercises came in; 0-9 belong to the first plan's logs.
-const BASE=20;
-const extra=i=>+i>=100;
-const slots=d=>PLAN[d]?[...WARM[d].split('|').map((q,i)=>{const[k,n,x]=q.split(' ');return{k,n:+n,lo:+x,hi:+x,g:'w',i:100+i}}),...lifts(d),...STR[d].split(' ').map((k,i)=>({k,n:2,lo:30,hi:30,g:'s',i:200+i}))]:[];
-// Comeback plan: fewer sets for three weeks, counted from the first logged lift.
+// ---------- Goals ----------
+// Each goal numbers its own lifts, so changing goal never mixes up saved sets. 0-9 belong to the first plan's logs.
+// Warm-ups are numbered from 100 and stretches from 200, ten apart for each goal.
+const UP='wwalk 1 5|armc 1 10|apart 2 12|catcow 1 8',LOW='wbike 1 5|legsw 1 10|wsquat 2 10|wbridge 1 12',ALL='wwalk 1 5|armc 1 10|legsw 1 10|wsquat 2 10',SU='schest child stri',SL='squad sham scalf',SA='schest sham hipf child';
+const GOALS={
+ath:{n:'Athletic fit',p:'arnold',t:'Lean, strong and quick. A bit of everything.',base:20,rest:90,d:{
+1:['Upper','bench 4 6 8|csrow 3 8 12|arnold 3 8 12|wpull 3 10 12|curl 2 10 12|pushdown 2 12 15','decl 3 12 20','walk 1 15 15',UP,SU],
+2:['Lower','squat 4 6 8|rdl 3 8 10|lcurl 3 12 15|abduct 3 12 15|calf 3 12 15','plank 3 30 45','bike 1 10 10',LOW,SL],
+4:['Push','ibench 3 8 10|pecdeck 3 12 15|lhfly 3 12 15|clateral 4 12 15|ohext 3 12 15','lraise 3 10 12','hiit 1 18 18','wwalk 1 5|armc 1 10|apart 2 12|wpush 1 8','schest stri cobra'],
+5:['Pull','cpull 3 8 12|crow 3 10 12|hyper 3 10 12|facepull 3 12 15|preacher 3 10 12|hammer 2 12 15|farmer 3 30 45','splank 2 20 40','walk 1 20 20','wwalk 1 5|jack 1 20|catcow 1 8|apart 2 12','child schest knee'],
+6:['Legs','legpress 4 10 12|bulgar 3 8 10|legext 3 12 15|lcurl 3 12 15|adduct 3 12 15|calf 3 12 15','decl 3 12 20','bike 1 10 10','wbike 1 5|legsw 1 10|wlunge 1 6|wbridge 1 12','squad sham hipf knee scalf']}},
+mus:{n:'Build muscle',p:'dbcurl',t:'More sets for each muscle, less cardio.',base:40,rest:90,d:{
+1:['Push','bench 4 6 10|incline 3 8 12|dbohp 3 8 12|fly 3 12 15|lateral 3 12 15|pushdown 3 10 15','crunchc 3 12 15','walk 1 10 10','wwalk 1 5|armc 1 10|apart 2 12|wpush 1 8',SU],
+2:['Pull','pulldown 4 8 12|row 3 8 10|crow 3 10 12|facepull 3 12 15|curl 3 8 12|hammer 2 10 12','revcr 3 10 15','walk 1 10 10',UP,'child schest knee'],
+4:['Legs','squat 4 6 10|rdl 3 8 10|legpress 3 10 12|lcurl 3 10 15|calf 4 10 15','plank 3 30 45','bike 1 8 8',LOW,SL],
+5:['Upper','ibench 3 8 10|csrow 3 8 12|macohp 3 10 12|wpull 3 10 12|clateral 3 12 15|incurl 2 10 12|ohext 2 10 15','lraise 3 10 12','walk 1 10 10',UP,'schest stri cobra'],
+6:['Lower','thrust 4 8 12|bulgar 3 8 10|legext 3 12 15|sitcurl 3 12 15|scalfr 3 12 15','decl 3 12 20','bike 1 8 8',LOW,'squad sham hipf knee scalf']}},
+fat:{n:'Lose fat',p:'bike',t:'Lifting to keep muscle, plus longer cardio.',base:60,rest:90,d:{
+1:['Upper','bench 3 8 10|csrow 3 8 12|dbohp 2 10 12|wpull 3 10 12|pushdown 2 12 15','plank 3 30 45','walk 1 25 25',UP,SU],
+2:['Lower','squat 3 8 10|rdl 3 8 10|lunge 2 10 12|lcurl 2 12 15|calf 2 12 15','revcr 3 10 15','bike 1 25 25',LOW,SL],
+4:['Upper B','incline 3 8 12|crow 3 10 12|macohp 2 10 12|pulldown 3 10 12|dbcurl 2 12 15','bug 3 8 12','hiit 1 18 18',UP,'schest stri cobra'],
+5:['Lower B','legpress 3 10 12|thrust 3 8 12|goblet 2 10 12|sitcurl 2 12 15|abduct 2 12 15','splank 2 20 40','walk 1 30 30',LOW,'squad sham hipf knee']}},
+str:{n:'Get stronger',p:'squat',t:'Heavy basics, few reps, long rests.',base:80,rest:180,d:{
+1:['Squat','squat 5 3 5|legpress 3 6 8|lcurl 3 8 10|calf 3 10 12','plank 3 30 45','bike 1 8 8',LOW,SL],
+2:['Bench','bench 5 3 5|dbbench 3 6 8|crow 4 6 10|pushdown 3 8 12|facepull 2 12 15','crunchc 3 10 15','walk 1 10 10',UP,SU],
+4:['Deadlift','dead 4 3 5|bulgar 3 6 8|hyper 2 10 12|farmer 3 30 45','hang 3 8 12','bike 1 8 8',LOW,'squad sham hipf knee'],
+5:['Press','ohp 5 3 5|pullup 3 4 8|ibench 3 5 8|csrow 3 6 10|curl 2 8 12','lraise 3 8 12','walk 1 10 10',UP,'schest stri cobra']}},
+fit:{n:'Stay fit',p:'goblet',t:'Three simple full-body days for health.',base:300,rest:90,d:{
+1:['Full body A','goblet 3 8 12|cpress 3 8 12|crow 3 10 12|dbrdl 2 10 12','plank 2 20 40','walk 1 20 20',ALL,SA],
+3:['Full body B','legpress 3 10 12|pulldown 3 10 12|dbohp 2 10 12|bridge 2 12 15','bug 2 8 12','bike 1 20 20',ALL,SA],
+5:['Full body C','lunge 2 8 10|dbbench 3 8 12|csrow 3 8 12|sitcurl 2 12 15','splank 2 20 30','walk 1 25 25',ALL,SA]}}};
+const GK=Object.keys(GOALS);
+
+// ---------- Body info ----------
+// Bands: under 18.5 is underweight. 23 and 27.5 are the WHO expert consultation's lower action points for Asian adults (Lancet 2004).
+const bmi=()=>S.set.h?S.set.bw/(S.set.h/100)**2:null;
+const waist=()=>{const d=Object.keys(S.body).filter(x=>S.body[x].cm).sort().pop();return d?S.body[d].cm:null};
+const BANDS={lo:'Underweight',ok:'Healthy range',mid:'Above the healthy range',hi:'Well above the healthy range'};
+const band=()=>{const b=bmi();return!b||S.set.ag===0?null:b<18.5?'lo':b<23?'ok':b<27.5?'mid':'hi'};
+const easyJoints=()=>band()==='hi'||S.set.ag===2;
+const noCut=()=>band()==='lo'||S.set.ag===0;
+const goal=()=>noCut()&&S.set.goal==='fat'?'ath':GOALS[S.set.goal]?S.set.goal:'ath';
+const advise=()=>{const b=band(),w=waist();return b==='lo'?'mus':b==='hi'||b==='mid'&&w&&w/S.set.h>=.5?'fat':S.set.ag===2?'fit':'ath'};
+// Gentler choices for heavier or older bodies. Everything can still be swapped back.
+const GENTLE={jack:'legsw',hiit:'bike',bulgar:'goblet',lunge:'goblet',wlunge:'wsquat',hang:'revcr',pullup:'pulldown',wpush:'catcow'};
+// Weight used for first suggestions: extra body fat shouldn't make the bar heavier.
+const liftBw=()=>S.set.h?Math.min(S.set.bw,23*(S.set.h/100)**2):S.set.bw;
+const sexX=e=>S.set.sx!==2?1:['squat','hinge','glute','single','quad','ham','calf','add'].includes(e.g)?.7:.55;
+const cardioMin=n=>{const b=band(),g=goal();return b==='lo'?Math.max(5,Math.round(n/2)):b==='mid'&&['ath','fat','fit'].includes(g)?n+5:n};
+let PLAN={},DEMO={},BASE=20,planKey='';
+// Rebuilds the week from the goal and body info. Runs before every screen is drawn.
+function applyPlan(){const G0=GOALS[goal()],soft=easyJoints(),key=JSON.stringify([goal(),soft,band(),S.set.lv]);if(key===planKey)return;planKey=key;BASE=G0.base;PLAN={};DEMO={};
+ for(const[d,a]of Object.entries(G0.d)){const seen=new Set(),fix=(t,sep)=>t.split('|').map(q=>{let[k,...r]=q.split(' ');if(soft&&GENTLE[k]&&!t.split('|').some(z=>z.startsWith(GENTLE[k]+' '))&&!seen.has(GENTLE[k]))k=GENTLE[k];
+   else if(k==='pullup'&&S.set.lv===0)k='pulldown';seen.add(k);
+   if(EX[k].k==='min'&&sep==='c')r=[r[0],...[1,2].map(()=>cardioMin(k==='bike'&&q.startsWith('hiit')?15:+r[1]))];
+   // New lifters practise the big lifts with moderate weight before going really heavy.
+   if(r[1]==='3'&&r[2]==='5'&&S.set.lv===0)r=[Math.min(4,+r[0]),5,8];return[k,...r].join(' ')}).join('|');
+  if(EX.hiit&&k0(a[3])==='hiit'&&band()==='mid')PLAN[d]=[a[0],fix(a[1]),fix(a[2]),a[3],fix(a[4]),a[5]];else PLAN[d]=[a[0],fix(a[1]),fix(a[2]),fix(a[3],'c'),fix(a[4]),a[5]];
+  if(band()==='lo'&&k0(PLAN[d][3])==='hiit')PLAN[d][3]='bike 1 9 9';DEMO[d]=k0(PLAN[d][1])}}
+const k0=t=>t.split(' ')[0];
+const goalOf=i=>{i=+i;return i>=300?'fit':i>=100?GK[Math.floor(i%100/10)]:i>=20?GK[Math.floor(i/20)-1]:'ath'};
+const dayName=id=>{const i=Object.keys(S.ses[id]?.ex||{})[0];return i==null?null:GOALS[goalOf(i)]?.d[id.slice(11)]?.[0]};
+const extra=i=>+i>=100&&+i<300;
+const slots=d=>{const p=PLAN[d],x=GK.indexOf(goal())*10;return p?[...p[4].split('|').map((q,i)=>{const[k,n,x2]=q.split(' ');return{k,n:+n,lo:+x2,hi:+x2,g:'w',i:100+x+i}}),...lifts(d),...p[5].split(' ').map((k,i)=>({k,n:2,lo:30,hi:30,g:'s',i:200+x+i}))]:[]};
 const dayNo=x=>{const[y,m,d]=x.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5};
+// Easy start: fewer sets for three weeks, counted from the first logged lift.
 const week=()=>{const a=Object.keys(S.ses).filter(i=>Object.entries(S.ses[i].ex).some(([n,x])=>!extra(n)&&x.s.some(q=>q.d))).sort()[0];return a?Math.max(1,Math.floor((dayNo(ymd())-dayNo(a.slice(0,10)))/7)+1):1};
 const cap=()=>!S.set.back?9:[2,3,3][week()-1]||9;
-const lifts=d=>PLAN[d]?PLAN[d].slice(1).flatMap((t,g)=>t.split('|').map(q=>{const[k,n,lo,hi]=q.split(' ');return{k,n:g<2?Math.min(+n,cap()):+n,lo:+lo,hi:+hi,g}})).map((s,i)=>({...s,i:BASE+i})):[];
+const lifts=d=>PLAN[d]?PLAN[d].slice(1,4).flatMap((t,g)=>t.split('|').map(q=>{const[k,n,lo,hi]=q.split(' ');return{k,n:g<2?Math.min(+n,cap()):+n,lo:+lo,hi:+hi,g}})).map((s,i)=>({...s,i:BASE+i})):[];
 const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 
 // ---------- Figure ----------
@@ -329,9 +383,9 @@ let ACCT=null;try{const a=JSON.parse(localStorage.getItem('afit-acct'));if(a&&/^
 const keyFor=a=>'athletic-fit-v1'+(a?':'+a.id:'');let KEY=keyFor(ACCT);const $=i=>document.getElementById(i),now=new Date();
 const ymd=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const num=v=>{const n=parseFloat(v);return isFinite(n)&&n>=0?Math.min(n,999):null};
-let S={set:{bw:62,lv:0,rest:90,back:true,swap:{},u:0},ses:{},body:{}};
+let S={set:{bw:62,lv:0,rest:90,back:true,goal:null,h:null,sx:0,ag:1,swap:{},u:0},ses:{},body:{}};
 let ui={tab:'home',day:now.getDay(),seg:'w',open:null,pane:'log'},msg='Saved in this browser',store=null,play=!matchMedia('(prefers-reduced-motion:reduce)').matches,ph=0,end=0,pick='bench';
-const clean=o=>{const r={set:{...S.set},ses:{},body:{}};if(o&&typeof o==='object'){const s=o.set||{};r.set={bw:num(s.bw)||62,lv:[0,1,2].includes(s.lv)?s.lv:0,rest:num(s.rest)||90,back:s.back!==false,swap:{},u:+s.u||0};
+const clean=o=>{const r={set:{...S.set},ses:{},body:{}};if(o&&typeof o==='object'){const s=o.set||{};r.set={bw:num(s.bw)||62,lv:[0,1,2].includes(s.lv)?s.lv:0,rest:num(s.rest)||90,back:s.back!==false,goal:GOALS[s.goal]?s.goal:null,h:+s.h>=120&&+s.h<=230?+s.h:null,sx:[0,1,2].includes(s.sx)?s.sx:0,ag:[0,1,2].includes(s.ag)?s.ag:1,swap:{},u:+s.u||0};
  for(const[k,x]of Object.entries(s.swap||{}))if(/^\d-\d+$/.test(k)&&EX[x])r.set.swap[k]=x;
  for(const[k,x]of Object.entries(o.ses||{}))if(/^\d{4}-\d\d-\d\d-\d$/.test(k)&&x&&x.ex){const ex={};for(const[i,z]of Object.entries(x.ex))if(/^\d+$/.test(i)&&z&&EX[z.k]&&Array.isArray(z.s))ex[i]={k:z.k,s:z.s.map(q=>({w:num(q?.w),r:num(q?.r),d:!!q?.d}))};r.ses[k]={ex,u:+x.u||0}}
  for(const[k,x]of Object.entries(o.body||{}))if(/^\d{4}-\d\d-\d\d$/.test(k)&&x)r.body[k]={kg:num(x.kg),cm:num(x.cm),u:+x.u||0}}return r};
@@ -358,7 +412,7 @@ function suggest(s,e,k){
  if(l&&l.d.some(q=>q.w)){const m=Math.max(...l.d.map(q=>q.w||0));if(l.d.length>=s.n&&l.d.every(q=>q.r>=hi&&(q.w||0)>=m)){w=m+stepOf(e,m);y=`You got ${hi} reps on every set last time, so go up.`}
   else if(l.d[0].r!=null&&l.d[0].r<lo){w=Math.min(m,rnd(e,m*.9));y=`Last time fell under ${lo} reps, so go a bit lighter.`}
   else{w=m;y=`Same as last time. Move up once every set reaches ${hi} reps.`}}
- else{w=rnd(e,S.set.bw*e.x*LV[S.set.lv]*(S.set.back&&week()===1?.9:1));y=S.set.back?'Starting estimate. If you remember your weight from before the break, use about 75% of it. Finish with 3 good reps to spare.':'Starting estimate. You should finish with 2 good reps to spare. If not, go lighter.'}
+ else{w=rnd(e,liftBw()*sexX(e)*e.x*LV[S.set.lv]*(S.set.back&&week()===1?.9:1));y=S.set.back?'Starting estimate. If you’ve lifted this before a break, use about 75% of your old weight. Finish with 3 good reps to spare.':'Starting estimate. You should finish with 2 good reps to spare. If not, go lighter.'}
  return{w,t:w+' kg'+(e.k==='db'?' each hand':e.k==='bar'?' total, with the bar':''),y}}
 function ramp(e,w){if(!e.x||!w)return'<p style="margin-bottom:12px"><b>Lighter sets first:</b> 2 easy sets of 8 on the lat pulldown at about half your usual weight. Don’t log these.</p>';
  const m=e.k==='bar'?20:stepOf(e,w),seen=[];for(const[f,r]of[[.4,10],[.6,6],[.8,3]]){const st=stepOf(e,w),v=Math.max(m,Math.round(w*f/st)*st);if(v<w&&!seen.some(q=>q[0]===v))seen.push([v,r])}
@@ -395,7 +449,7 @@ function records(){const h=hits().filter(counted);let o=`<div class="card"><div 
  if(!h.length)return o+'<p class="soft">Log your first workout and it will show up here.</p></div>';
  if(recs==='best'){const ks=[...new Set(h.map(x=>x.x.k))].map(k=>[k,best(k)]).filter(q=>q[1]).sort((a,b)=>a[1].on<b[1].on?1:-1);return o+ks.map(([k,b])=>`<div class="rec"><span>${EX[k].n}</span><b>${setTxt(EX[k],b)}</b><small>${nice(b.on)}</small></div>`).join('')+'</div>'}
  const by={};for(const x of h){const z=by[x.id]??={n:0,v:0};z.n+=x.d.length;const e=EX[x.x.k],two=e.k==='db'||e.l==='db0'?2:1;if(unit(e)==='reps')z.v+=x.d.reduce((a,q)=>a+(q.w||0)*(q.r||0)*two,0)}
- return o+Object.keys(by).sort().reverse().slice(0,20).map(id=>`<div class="rec"><span>${PLAN[id.slice(11)]?.[0]||'Workout'} day</span><b>${by[id].n} sets${by[id].v?`, ${Math.round(by[id].v).toLocaleString('en-IN')} kg`:''}</b><small>${nice(id.slice(0,10))}</small></div>`).join('')+'<p class="soft small">kg is the total lifted: weight × reps, both hands counted.</p></div>'}
+ return o+Object.keys(by).sort().reverse().slice(0,20).map(id=>`<div class="rec"><span>${dayName(id)?dayName(id)+' day':'Workout'}</span><b>${by[id].n} sets${by[id].v?`, ${Math.round(by[id].v).toLocaleString('en-IN')} kg`:''}</b><small>${nice(id.slice(0,10))}</small></div>`).join('')+'<p class="soft small">kg is the total lifted: weight × reps, both hands counted.</p></div>'}
 let toastT,undo;
 const toast=(t,u)=>{undo=u;$('ttxt').textContent=t;$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>$('toast').hidden=true,6000)};
 function stats(){const h=hits(),se=new Set(h.filter(isLift).map(x=>x.id)).size,mi=h.filter(x=>x.g==='cardio').reduce((a,x)=>a+x.d.reduce((b,q)=>b+(q.r||0),0),0),ab=h.filter(x=>x.g==='abs').reduce((a,x)=>a+x.d.length,0);
@@ -405,10 +459,10 @@ const prog=()=>{const l=slots(ui.day),n=l.filter(s=>entry(s).s.every(q=>q.d)).le
 const week7=()=>{const d=doneDays(),t=new Date().getDay();return`<div class="week">${[1,2,3,4,5,6,0].map(k=>`<button data-day="${k}" class="${PLAN[k]?'t':''} ${d.has(k)?'d':''}" aria-pressed="${k===ui.day}" aria-label="${FULL[k]}, ${PLAN[k]?PLAN[k][0]:'rest'}${d.has(k)?', done':''}">${k===t?'Today':DN[k]}<i></i></button>`).join('')}</div>`};
 const top=(t,b='')=>`<div class="head">${b}<h1 style="flex:1">${t}</h1><button class="ib" data-tab="setup" aria-label="Settings">${GEAR}</button></div>`;
 const pic=k=>`<span class="th" data-th="${k}">${svg(EX[k],.75)}</span>`,F3='<div id="f3" class="f3" role="img" aria-label="3D demonstration. Drag sideways to turn it."></div>';
-const DEMO={1:'bench',2:'squat',4:'ibench',5:'cpull',6:'bulgar'};
-function home(){const d=ui.day,list=slots(d),wk=week();let o=top(d===new Date().getDay()?'Today':FULL[d])+week7();
- if(!list.length){let n=d;do n=(n+1)%7;while(!PLAN[n]);return o+`<div class="hero" style="--t:var(--ts)"><svg id="fig" data-k="child" viewBox="-20 -40 300 230"></svg>${F3}</div><div class="title"><h1>Rest day</h1><p>${d===3?'An easy 30-minute walk is optional.':'Sleep well and measure your waist.'}</p></div><button class="cta" data-day="${n}">See ${FULL[n]}: ${PLAN[n][0]}</button>`+muscles()}
- const[n,m]=prog();return o+`<div class="hero"><svg id="fig" data-k="${DEMO[d]}" viewBox="-20 -50 300 255"></svg>${F3}</div><div class="title"><h1>${PLAN[d][0]} day</h1><p>${n===m?'All done. Nice work.':n?`${n} of ${m} done`:`${lifts(d).filter(s=>s.g===0).length} lifts, abs, cardio and stretches`}${S.set.back&&wk<4?`<br>Comeback week ${wk} of 3: ${wk===1?'2 light sets each':'up to 3 sets each'}`:''}</p></div><button class="cta" id="start">${n===m?'Review workout':n?'Continue':'Start'}</button>`+muscles()}
+const NEXT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+function home(){const d=ui.day,list=slots(d),wk=week();let o=top(d===new Date().getDay()?'Today':FULL[d])+week7()+(S.set.goal&&S.set.h?'':`<button class="ask" data-tab="plan"><span><b>Make this plan yours</b><span>Pick a goal and add your height</span></span>${NEXT}</button>`);
+ if(!list.length){let n=d;do n=(n+1)%7;while(!PLAN[n]);return o+`<div class="hero" style="--t:var(--ts)"><svg id="fig" data-k="child" viewBox="-20 -40 300 230"></svg>${F3}</div><div class="title"><h1>Rest day</h1><p>${d?'An easy 30-minute walk is optional.':'Sleep well and measure your waist.'}</p></div><button class="cta" data-day="${n}">See ${FULL[n]}: ${PLAN[n][0]}</button>`+muscles()}
+ const[n,m]=prog();return o+`<div class="hero"><svg id="fig" data-k="${DEMO[d]}" viewBox="-20 -50 300 255"></svg>${F3}</div><div class="title"><h1>${PLAN[d][0]} day</h1><p>${n===m?'All done. Nice work.':n?`${n} of ${m} done`:`${lifts(d).filter(s=>s.g===0).length} lifts, abs, cardio and stretches`}${S.set.back&&wk<4?`<br>Easy start, week ${wk} of 3: ${wk===1?'2 light sets each':'up to 3 sets each'}`:''}</p></div><button class="cta" id="start">${n===m?'Review workout':n?'Continue':'Start'}</button>`+muscles()}
 const SEG=[['w','Warm-up',s=>s.g==='w'],['l','Lifts',s=>s.g===0],['a','Abs + cardio',s=>s.g===1||s.g===2],['s','Stretch',s=>s.g==='s']];
 const TINT={w:'var(--tw)',l:'var(--tl)',a:'var(--ta)',s:'var(--ts)'};
 const segOf=s=>SEG.find(q=>q[2](s))[0];
@@ -452,19 +506,48 @@ function exView(){const s=cur(),k=keyOf(s),e=EX[k],x=entry(s),sg=suggest(s,e,k),
 function progress(){const h=hits(),ids=[...new Set(h.filter(isLift).map(x=>x.id))].sort(),seen=[...new Set(h.filter(x=>!['warm','warmc','str'].includes(x.g)).map(x=>x.x.k))];
  if(!seen.includes(pick))pick=seen[0]||'bench';const e=EX[pick],by={};for(const x of h)if(x.x.k===pick){const v=Math.max(...x.d.map(q=>(e.x?q.w:q.r)||0)),d=x.id.slice(0,10);by[d]=Math.max(by[d]||0,v)}
  const r=Object.entries(by).sort().slice(-8),b=Object.keys(S.body).sort(),t=S.body[ymd()]||{},get=f=>b.filter(d=>S.body[d][f]).slice(-8).map(d=>[d,S.body[d][f]]),cm=get('cm'),kg=get('kg');
- return top('Progress')+`<div class="nums"><div class="card"><strong>${doneDays().size}/5</strong>this week</div><div class="card"><strong>${ids.length}</strong>sessions in total</div></div>
+ return top('Progress')+`<div class="nums"><div class="card"><strong>${doneDays().size}/${Object.keys(PLAN).length}</strong>this week</div><div class="card"><strong>${ids.length}</strong>sessions in total</div></div>
  ${records()}<div class="card" style="padding-block:8px">${stats()}</div>
  <div class="card"><h2>Lift chart</h2>${seen.length?`<select id="pick" aria-label="Exercise">${seen.map(k=>`<option value="${k}" ${k===pick?'selected':''}>${EX[k].n}</option>`).join('')}</select><p class="soft" style="margin:8px 0">Best set each day</p>${bars(r,e.x?'kg':unit(e),'var(--pink)')}`:'<p class="soft">Tick your first set and your lifts will show up here.</p>'}</div>
  <div class="card"><h2>Waist and weight</h2><p class="soft">Once a week, in the morning, at belly-button level. The waist number matters more than the scale.</p><div class="f"><label>Waist, cm<input id="bcm" inputmode="decimal" value="${t.cm??''}"></label><label>Weight, kg<input id="bkg" inputmode="decimal" value="${t.kg??''}"></label></div><button class="cta" id="bsave">Save today’s numbers</button></div>
- ${cm.length?`<div class="card"><h2>Waist</h2><div>${bars(cm,'cm','var(--sun)')}</div></div>`:''}${kg.length?`<div class="card"><h2>Weight</h2><div>${bars(kg,'kg','var(--cyan)')}</div></div>`:''}`}
-const guide=()=>top('Guide')+`<div class="card"><h2>Losing belly fat</h2><p>Ab exercises build the muscle, but no exercise burns fat from the belly alone. Your waist comes down as overall body fat drops, through food, steps, cardio and lifting together.</p></div>
- <div class="card"><h2>Weekly cardio</h2><div>${[['Mon','walk',15],['Tue','bike',10],['Thu','intervals',18],['Fri','walk',20],['Sat','bike',10]].map(([d,n,m])=>`<div class="bar" style="--c:var(--cyan);grid-template-columns:104px minmax(0,1fr) 58px"><span>${d} ${n}</span><i style="width:${m*5}%"></i><b>${m} min</b></div>`).join('')}</div><p class="soft">73 minutes in total. Add a 30-minute walk on Wednesday and aim for 8,000–10,000 steps a day.</p></div>
+ ${cm.length?`<div class="card"><h2>Waist</h2><div>${bars(cm,'cm','var(--sun)')}</div></div>`:''}${kg.length?`<div class="card"><h2>Weight</h2>${bmi()&&band()?`<p class="soft">BMI ${bmi().toFixed(1)}, ${BANDS[band()].toLowerCase()}</p>`:''}<div>${bars(kg,'kg','var(--cyan)')}</div></div>`:''}`}
+const CARD=()=>Object.keys(PLAN).map(d=>{const[k,,m]=PLAN[d][3].split(' ');return[DN[d],{walk:'walk',bike:'bike',hiit:'intervals'}[k],+m]});
+const EAT=()=>{const g=goal();
+ if(S.set.ag===0)return'<p>Eat regular meals with some protein in each. You’re still growing, so don’t cut food to lose weight unless a doctor is guiding you.</p>';
+ if(band()==='lo')return'<p>Eat a bit more than you do now: an extra meal or snack each day, with rice, roti, milk, nuts, eggs or paneer. If you’ve lost weight without trying, or can’t gain, see a doctor.</p>';
+ if(g==='mus'||g==='str')return'<p><b>Calories:</b> eat a little above maintenance. If your waist grows quickly, ease back.</p>';
+ if(g==='fat')return band()==='ok'?'<p>Your BMI is already in the healthy range, so go gently. Eat around maintenance and let lifting and cardio change your shape. A hard diet would mostly cost you muscle.</p>':'<p><b>Calories:</b> eat a little below maintenance, not far below. Losing slowly keeps more muscle.</p><p><b>Cut first:</b> sugary drinks, fried snacks and alcohol. Don’t skip meals.</p>';
+ return'<p><b>Calories:</b> eat around maintenance. If your weight is already in the healthy range, a hard diet mostly costs you muscle.</p><p><b>Cut first:</b> sugary drinks, fried snacks and alcohol.</p>'};
+const guide=()=>top('Guide')+`${goal()==='ath'||goal()==='fat'?'<div class="card"><h2>Losing belly fat</h2><p>Ab exercises build the muscle, but no exercise burns fat from the belly alone. Your waist comes down as overall body fat drops, through food, steps, cardio and lifting together.</p></div>':''}
+ <div class="card"><h2>Weekly cardio</h2><div>${CARD().map(([d,n,m])=>`<div class="bar" style="--c:var(--cyan);grid-template-columns:104px minmax(0,1fr) 58px"><span>${d} ${n}</span><i style="width:${m/35*100}%"></i><b>${m} min</b></div>`).join('')}</div><p class="soft">${CARD().reduce((a,q)=>a+q[2],0)} minutes in total.${band()==='lo'?' That’s kept short so more of your food goes into gaining.':' A 30-minute walk on a rest day helps too.'}</p></div>
  <div class="card"><h2>Watch real form</h2><p>Most lifts link to a short YouTube clip under the 3D figure. Most come from RP Strength: one lift, about 10–18 seconds.</p><a class="yt" href="https://www.youtube.com/@RenaissancePeriodization" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span><b>RP Strength</b><small>Open the channel on YouTube</small></span></a></div>
- <div class="card"><h2>Food</h2><p><b>Calories:</b> eat around maintenance. If your weight is already in the healthy range, a hard diet mostly costs you muscle.</p><p><b>Protein:</b> about ${Math.round(S.set.bw*1.6/5)*5}–${Math.round(S.set.bw*2.2/5)*5} g a day, from eggs, paneer, curd, dal, soya, chicken, fish or whey.</p><p><b>Cut first:</b> sugary drinks, fried snacks and alcohol.</p><p><b>No waist change after 3–4 weeks?</b> Trim one snack or a small portion of rice or roti a day. Don’t skip meals.</p></div>
- <div class="card"><h2>Training rules</h2><p><b>Effort:</b> finish most sets with 1–2 good reps left, or 3 in your first week back.</p><p><b>Warm-up:</b> move before lifting. Hold stretches after, because long holds before heavy sets can cost a little strength.</p><p><b>Pain:</b> stop any exercise that causes sharp pain and swap it.</p></div>
+ <div class="card"><h2>Food</h2>${EAT()}${S.set.ag===0?'':`<p><b>Protein:</b> about ${Math.round(liftBw()*1.6/5)*5}–${Math.round(liftBw()*2.2/5)*5} g a day, from eggs, paneer, curd, dal, soya, chicken, fish or whey. Ask your doctor first if you have kidney disease.</p>`}</div>
+ <div class="card"><h2>Training rules</h2><p><b>Effort:</b> finish most sets with 1–2 good reps left, or 3 in your first week.</p><p><b>Warm-up:</b> move before lifting. Hold stretches after, because long holds before heavy sets can cost a little strength.</p><p><b>Pain:</b> stop any exercise that causes sharp pain and swap it.</p></div>
  <p class="soft" style="margin-top:14px;font-size:13px">General fitness guidance. See a doctor first if you have an injury or heart condition, or get chest pain or dizziness when training.</p>`;
-const setup=()=>top('Settings')+accountCard()+`<div class="card"><h2>You</h2><p class="soft">These set your first suggested weights. After that, suggestions follow what you log.</p><div class="f"><label>Body weight, kg<input id="bw" inputmode="decimal" value="${S.set.bw}"></label><label>Rest timer<select id="rest">${[60,90,120,180].map(t=>`<option value="${t}" ${t===S.set.rest?'selected':''}>${t} seconds</option>`).join('')}</select></label></div><div class="f" style="grid-template-columns:1fr"><label>Experience<select id="lv">${['Under 6 months, or back from a break','6–18 months','Over 18 months'].map((t,i)=>`<option value="${i}" ${i===S.set.lv?'selected':''}>${t}</option>`).join('')}</select></label><label>Comeback plan<select id="back2"><option value="1" ${S.set.back?'selected':''}>On, 3 easier weeks</option><option value="0" ${S.set.back?'':'selected'}>Off, full plan now</option></select></label></div><p class="soft">The comeback plan counts from your first logged lift. Have a trainer check your squat and deadlift in the first week.</p></div>
+const setup=()=>top('Settings')+accountCard()+`<div class="card"><h2>Your plan</h2><p><b>${GOALS[goal()].n}</b>, ${Object.keys(PLAN).length} days a week</p><p class="soft">${bodyLine()}</p><button class="alt" data-tab="plan" style="margin-top:12px">Change goal or body info</button></div>
+ <div class="card"><h2>Workout</h2><div class="f"><label>Rest timer<select id="rest">${[60,90,120,180].map(t=>`<option value="${t}" ${t===S.set.rest?'selected':''}>${t} seconds</option>`).join('')}</select></label><label>Easy start<select id="back2"><option value="1" ${S.set.back?'selected':''}>On, 3 weeks</option><option value="0" ${S.set.back?'':'selected'}>Off</option></select></label></div><p class="soft">Easy start means fewer sets for the first three weeks, counted from your first logged lift. Have a trainer check your squat and deadlift in the first week.</p></div>
  <div class="card"><h2>Backup</h2><p class="soft"><span id="msg">${msg}</span>. A backup is a copy you keep yourself.</p><div class="acts"><button class="alt" id="copy">Copy backup</button><button class="alt" id="restore">Restore</button></div><textarea id="paste" rows="3" style="margin-top:12px" aria-label="Paste a backup" placeholder="To restore, paste a backup here first"></textarea><p id="note" role="status"></p></div><p class="soft" style="margin-top:14px;font-size:13px">3D character from the Microsoft Rocketbox library (MIT License).</p>`;
+// ---------- Goal and body info ----------
+const feet=c=>{const i=Math.round(c/2.54);return Math.floor(i/12)+'′'+i%12+'″'};
+const bodyLine=()=>S.set.h?`${S.set.bw} kg, ${S.set.h} cm (${feet(S.set.h)}), BMI ${bmi().toFixed(1)}`:`${S.set.bw} kg. Add your height to see your BMI.`;
+// Reads 165, 165 cm, 5'5", 5 5, 5.5 and 5ft 11.
+const readH=t=>{t=t.trim().toLowerCase();let m=/^(\d{3}(?:\.\d+)?)\s*(cm)?$/.exec(t);if(m)return+m[1]>=120&&+m[1]<=230?Math.round(+m[1]):null;m=/^([4-7])(?:\s*(?:ft|feet|foot|['’′.,\s])\s*(\d{1,2})?)?\s*(?:in|inches|["”″]|'')?$/.exec(t);if(!m||+(m[2]||0)>11)return null;const c=Math.round((+m[1]*12+ +(m[2]||0))*2.54);return c>=120&&c<=230?c:null};
+let draft=null;
+const pick1=(id,l,o,v)=>`<label>${l}<select id="${id}">${o.map(([k,t])=>`<option value="${k}" ${k===v?'selected':''}>${t}</option>`).join('')}</select></label>`;
+const TELL={lo:'Your plan keeps cardio short and leans toward gaining muscle. If you’ve lost weight without trying, see a doctor.',ok:'Pick whichever goal you like. No body-size changes needed.',mid:'BMI can’t tell muscle from fat, so check your waist too. Aim for less than half your height.',hi:'Your plan uses moves that are easier on the joints, like steady cycling instead of sprints. Check with a doctor before you start if you have any health problems.'};
+// Runs a calculation as if the unsaved answers were saved.
+const withDraft=f=>{const o=S.set;S.set={...o,...draft};try{return f()}finally{S.set=o}};
+const bodyCard=()=>withDraft(()=>{const b=bmi(),z=band(),w=waist();if(!b)return'<p class="soft">Add your height and weight to see your BMI.</p>';
+ const x=Math.max(0,Math.min(100,(b-15)/20*100));
+ return`<div class="bmi"><strong>${b.toFixed(1)}</strong><span><b>${z?BANDS[z]:'Your BMI'}</b><span class="soft small">${S.set.h} cm (${feet(S.set.h)}), ${S.set.bw} kg</span></span></div>${z?`<div class="scale" aria-hidden="true"><i style="flex:3.5"></i><i style="flex:4.5"></i><i style="flex:4.5"></i><i style="flex:7.5"></i><u style="left:${x}%"></u></div><p>${TELL[z]}</p>${S.set.ag===2&&z!=='hi'?'<p>At 65 or over, your plan also uses moves that are easier on the joints. Check with a doctor before you start.</p>':''}${w?`<p class="soft small">Waist: ${w} cm, ${w/S.set.h<.5?'under':'over'} half your height.</p>`:''}<p class="soft small">Bands are the ones suggested for Asian adults: 18.5, 23 and 27.5. The general limits are 18.5, 25 and 30.</p>`:'<p class="soft">Adult BMI ranges don’t apply under 18, so the plan doesn’t use yours. Train with a coach or trainer nearby.</p>'}`});
+const goalCards=()=>withDraft(()=>{const a=advise();return GK.map(k=>{const g=GOALS[k],off=k==='fat'&&noCut();return`<button class="goal" data-goal="${k}" aria-pressed="${draft.goal===k}" ${off?'disabled':''}>${pic(g.p)}<span><b>${g.n}</b>${k===a?'<em>Suggested for you</em>':''}<span>${off?S.set.ag===0?'Not offered under 18':'Not offered while you’re underweight':g.t}</span><span>${Object.keys(g.d).length} days a week</span></span><span class="dot">${CHECK}</span></button>`}).join('')});
+function plan(){draft??={goal:S.set.goal,h:S.set.h,bw:S.set.bw,sx:S.set.sx,ag:S.set.ag,xp:S.set.lv||(S.set.back?0:-1)};
+ return`<div class="head"><button class="ib" data-plan="close" aria-label="Close without saving"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h1 style="flex:1">Your plan</h1></div>
+ <div class="card"><h2>About you</h2><div class="f"><label>Height<input id="ph" autocomplete="off" placeholder="165 or 5'5&quot;" value="${draft.h?draft.h+' cm':''}"></label><label>Weight, kg<input id="pw" inputmode="decimal" autocomplete="off" value="${draft.bw}"></label>${pick1('pa','Age',[[0,'Under 18'],[1,'18 to 64'],[2,'65 or over']],draft.ag)}${pick1('ps','Sex',[[0,'Skip'],[1,'Male'],[2,'Female']],draft.sx)}</div><div class="f" style="grid-template-columns:1fr">${pick1('px','Lifting experience',[[0,'New, or back after a break'],[-1,'Under 6 months, training now'],[1,'6–18 months'],[2,'Over 18 months']],draft.xp)}</div><p class="soft small">Sex and experience only change your first suggested weights and sets.</p></div>
+ <div class="card" id="pb" aria-live="polite">${bodyCard()}</div><h2 style="margin-top:26px">Pick a goal</h2><div id="pg">${goalCards()}</div><p role="alert" id="pn" class="note"></p><button class="cta" data-plan="save">Use this plan</button><p class="soft small" style="text-align:center;margin-top:12px">Sets you’ve logged and your bests stay as they are.</p>`}
+const redraw=()=>{if(withDraft(noCut)&&draft.goal==='fat')draft.goal=null;$('pb').innerHTML=bodyCard();$('pg').innerHTML=goalCards();queue=[...document.querySelectorAll('[data-th]')]};
+function savePlan(){const n=$('pn');if(!draft.h)return n.textContent='Enter your height, like 165 or 5\'5".';if(!draft.bw)return n.textContent='Enter your weight in kg.';if(!draft.goal)return n.textContent='Pick a goal.';
+ const{xp,...d}=draft,changed=d.goal!==S.set.goal,b=xp===0;if(changed)S.set.rest=GOALS[d.goal].rest;Object.assign(S.set,d,{lv:Math.max(0,xp)});if(changed||!b)S.set.back=b;draft=null;save('set');go({tab:'home',day:new Date().getDay(),open:null})}
 const MUS={chest:'Chest',abs:'Abs',back:'Upper back and lats',shoulder:'Shoulders',rear:'Back of the shoulders',bi:'Biceps',tri:'Triceps',quad:'Front of the thighs',ham:'Hamstrings',glute:'Glutes',calf:'Calves',add:'Inner thighs',abd:'Outer hips'};
 // What to look for in a mirror or a phone video.
 const CHECKS={
@@ -506,11 +589,11 @@ thrust:'Shins are vertical at the top|Shoulders, hips and knees are level at the
 pullup:'You start from straight arms|Chest comes toward the bar|Legs don’t kick|You lower for about 2 seconds'
 };
 const inEx=()=>ui.tab==='train'&&ui.open!=null&&!!cur();
-function render(){const x=inEx(),g=ui.tab==='play'&&G;if(ui.tab==='play'&&!G)ui.tab='train';$('main').innerHTML=g?playView():x?exView():{home,train,progress,guide,setup,account:accountView}[ui.tab]();document.querySelector('.dock').hidden=!!g||ui.tab==='account';$('main').style.paddingBottom=g?'24px':'';if(g)setTimeout(tickG,0);document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===ui.tab));$('nav').hidden=x;$('next').hidden=!x;
+function render(){applyPlan();const x=inEx(),g=ui.tab==='play'&&G;if(ui.tab==='play'&&!G)ui.tab='train';$('main').innerHTML=g?playView():x?exView():{home,train,progress,guide,setup,plan,account:accountView}[ui.tab]();document.querySelector('.dock').hidden=!!g||ui.tab==='account';$('main').style.paddingBottom=g?'24px':'';if(g)setTimeout(tickG,0);document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===ui.tab));$('nav').hidden=x;$('next').hidden=!x;
  if(x){const l=slots(ui.day),n=l[l.findIndex(s=>s.i===ui.open)+1];$('next').textContent=n?'Next: '+EX[keyOf(n)].n:'Finish session'}
  mount();paint();try{sessionStorage.setItem('afit-ui',JSON.stringify({...ui,on:ymd()}))}catch{}}
 let slow=false;
-const go=o=>{Object.assign(ui,o);if(ui.tab!=='play')G=null;ph=0;clock=0;yawTo=null;if(window.Fig3D)Fig3D.yaw(0);render();scrollTo(0,0)};
+const go=o=>{Object.assign(ui,o);if(ui.tab!=='plan')draft=null;if(ui.tab!=='play')G=null;ph=0;clock=0;yawTo=null;if(window.Fig3D)Fig3D.yaw(0);render();scrollTo(0,0)};
 
 // ---------- Accounts (hosted version) ----------
 const API='https://athletic-fit-accounts.guest0070.workers.dev';
@@ -526,7 +609,7 @@ function useAccount(a,start){clearTimeout(tm);dirty.clear();store=null;end=0;ACC
 const putDoc=id=>({set:async d=>{try{await call('PUT','/data',{id,doc:d},{keepalive:true})}catch(e){if(e.status===401)expired();throw e}}});
 function expired(){if(!ACCT)return;store=null;af={mode:'in',note:'You were signed out. Sign in again to keep syncing. Your sets are still on this phone.',name:ACCT.name};go({tab:'account',open:null})}
 async function sync(){const a=ACCT;if(!a)return;try{const o=await call('GET','/data');if(ACCT!==a)return;const r={set:{u:0},ses:{},body:{}};for(const[k,x]of Object.entries(o.docs)){if(k==='set')r.set=x;else r[k[0]==='s'?'ses':'body'][k.slice(2)]=x}
-  const u=+r.set.u||0,z=clean(r);z.set.u=u;mergeIn(z);store={doc:putDoc};msg='Saved to your account';local();if(!document.activeElement?.matches('input,textarea,select')&&!['play','account'].includes(ui.tab))render();await flush()}
+  const u=+r.set.u||0,z=clean(r);z.set.u=u;mergeIn(z);store={doc:putDoc};msg='Saved to your account';local();if(!document.activeElement?.matches('input,textarea,select')&&!['play','account','plan'].includes(ui.tab))render();await flush()}
  catch(e){if(e.status===401)expired();else if(ACCT===a){msg='Saved on this phone. It will sync when you’re online';const m=$('msg');if(m)m.textContent=msg}}}
 addEventListener('online',()=>store?flush():sync());
 document.addEventListener('visibilitychange',()=>{if(!ACCT)return;if(document.hidden){clearTimeout(tm);flush()}else if(!G)sync()});
@@ -557,7 +640,7 @@ $('main').addEventListener('submit',async ev=>{ev.preventDefault();if(af.busy)re
  catch(e){say(e.message);const b=$('ago');if(b)b.disabled=false}af.busy=false});
 $('main').addEventListener('click',async ev=>{const d=ev.target.closest('[data-acc]')?.dataset.acc;if(!d)return;
  if(d==='copy'){try{await navigator.clipboard.writeText($('rc').textContent);say('Copied. Paste it somewhere safe.')}catch{say('Couldn’t copy. Take a screenshot instead.')}}
- else if(d==='saved'){const f=af.first;af={mode:'in'};go({tab:f?'setup':'home'})}
+ else if(d==='saved'){const f=af.first;af={mode:'in'};go({tab:f?'plan':'home'})}
  else if(d==='guest'){ls('afit-guest','1');go({tab:'home'})}
  else if(d==='del'){$('adel').hidden=false;$('dp').focus()}
  else if(d==='out'){if(af.busy)return;af.busy=true;say('Saving…');clearTimeout(tm);await flush();if((dirty.size||!store)&&!af.force){af.force=true;af.busy=false;return say('Some sets may not be saved to your account yet. Connect to the internet first, or tap Sign out again to lose them.')}
@@ -571,6 +654,8 @@ $('nav').onclick=e=>{const b=e.target.closest('button');if(b)go({tab:b.dataset.t
 $('next').onclick=()=>{const l=slots(ui.day),n=l[l.findIndex(s=>s.i===ui.open)+1];go(n?{open:n.i,seg:segOf(n),pane:'log'}:{tab:'home',open:null})};
 const setSwap=k=>{const s=cur(),q=ui.day+'-'+s.i,ses=S.ses[curId()];if(k===s.k)delete S.set.swap[q];else S.set.swap[q]=k;if(ses?.ex[s.i]&&!ses.ex[s.i].s.some(x=>x.d)){delete ses.ex[s.i];save('s-'+curId())}save('set');go({pane:'log'})};
 $('main').onclick=async ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset,s=cur();
+ if(d.goal){draft.goal=d.goal;$('pn').textContent='';document.querySelectorAll('[data-goal]').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
+ if(d.plan)return d.plan==='save'?savePlan():(draft=null,go({tab:'setup'}));
  if(d.tab)go({tab:d.tab,open:null});
  else if(d.day){const y=scrollY;go({day:+d.day,seg:'w'});scrollTo(0,y)}
  else if(b.id==='start'){const n=slots(ui.day).find(x=>!entry(x).s.every(q=>q.d));go({tab:'train',open:null,seg:n?segOf(n):'l'})}
@@ -591,13 +676,14 @@ $('main').onclick=async ev=>{const b=ev.target.closest('button');if(!b)return;co
  else if(b.id==='slow'){slow=!slow;b.textContent=slow?'½×':'1×';b.setAttribute('aria-pressed',slow)}
  else if(b.id==='pp'){play=!play;b.innerHTML=ICO(play)}
  else if(b.id==='addset'||b.id==='delset'){const x=touch(s);if(b.id==='addset')x.s.push({w:x.s.at(-1).w,r:null,d:false});else x.s.pop();save('s-'+curId());render()}
- else if(b.id==='bsave'){const cm=num($('bcm').value),kg=num($('bkg').value);if(cm||kg){S.body[ymd()]={cm,kg,u:0};save('b-'+ymd());if(kg){S.set.bw=kg;save('set')}render()}}
+ else if(b.id==='bsave'){const cm=num($('bcm').value),kg=num($('bkg').value);if(cm||kg){S.body[ymd()]={cm,kg,u:0};save('b-'+ymd());if(kg>=30&&kg<=250){S.set.bw=kg;save('set')}render()}}
  else if(b.id==='copy'){try{await navigator.clipboard.writeText(JSON.stringify(S));$('note').textContent='Backup copied. Paste it somewhere safe.'}catch{$('paste').value=JSON.stringify(S);$('paste').select();$('note').textContent='Copy the text in the box.'}}
  else if(b.id==='restore'){try{const o=JSON.parse($('paste').value);if(!o||!o.ses)throw 0;mergeIn(clean(o));dirty.add('set');for(const k in S.ses)dirty.add('s-'+k);for(const k in S.body)dirty.add('b-'+k);local();flush();render();$('note').textContent='Backup restored.'}catch{$('note').textContent='That isn’t a complete backup. Paste it in the box and try again.'}}};
-$('main').oninput=ev=>{const t=ev.target;if(t.id==='scrub'){play=false;$('pp').innerHTML=ICO(false);ph=t.value/100;paint()}
- else if(t.dataset.f){const x=touch(cur());x.s[+t.dataset.j][t.dataset.f]=num(t.value.replace(',','.'));save('s-'+curId())}
- else if(t.id==='bw'){const n=num(t.value);if(n>=30&&n<=250){S.set.bw=n;save('set')}}};
-$('main').onchange=ev=>{const t=ev.target;if(t.id==='pick'){pick=t.value;render()}if(t.id==='back2'){S.set.back=t.value==='1';save('set')}if(t.id==='lv'||t.id==='rest'){S.set[t.id]=+t.value;save('set')}};
+$('main').oninput=ev=>{const t=ev.target;
+ if(t.id==='ph'||t.id==='pw'){if(t.id==='ph')draft.h=readH(t.value);else{const n=num(t.value.replace(',','.'));draft.bw=n>=30&&n<=250?n:null}$('pn').textContent='';return redraw()}
+ if(t.id==='scrub'){play=false;$('pp').innerHTML=ICO(false);ph=t.value/100;paint()}
+ else if(t.dataset.f){const x=touch(cur());x.s[+t.dataset.j][t.dataset.f]=num(t.value.replace(',','.'));save('s-'+curId())}};
+$('main').onchange=ev=>{const t=ev.target,f={pa:'ag',ps:'sx',px:'xp'}[t.id];if(f){draft[f]=+t.value;return redraw()}if(t.id==='pick'){pick=t.value;render()}if(t.id==='back2'){S.set.back=t.value==='1';save('set')}if(t.id==='rest'){S.set[t.id]=+t.value;save('set')}};
 $('tundo').onclick=()=>{$('toast').hidden=true;undo&&undo()};
 $('tadd').onclick=()=>{end+=30000;tick()};$('tstop').onclick=()=>{end=0;tick()};
 let restK=null;

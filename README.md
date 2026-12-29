@@ -1,8 +1,12 @@
 # Athletic fit tracker
 
-A five-day gym workout tracker for phones: 3D exercise demos, guided warm-ups and stretches, suggested weights, a muscle map and personal bests. Each person has their own account.
+A gym workout tracker for phones: five goals, a plan that adapts to your body info, 3D exercise demos, guided warm-ups and stretches, suggested weights, a muscle map and personal bests. Each person has their own account.
 
 **Open it:** https://guest0070.github.io/athletic-fit-tracker/
+
+## Goals and body info
+
+Athletic fit and Build muscle (5 days), Lose fat and Get stronger (4 days), Stay fit (3 days). Height and weight give a BMI, which adjusts cardio length, joint-friendly swaps and starting weights. Bands are 18.5, 23 and 27.5, from the WHO expert consultation on Asian populations (Lancet 2004). Under 18, BMI is not used. Lose fat is not offered to people who are underweight or under 18.
 
 ## How it fits together
 
