@@ -16,7 +16,7 @@ window.__idle=()=>{const r=q.splice(0);for(const f of r)f(now)};
 window.__step=dt=>{now+=dt;const r=q.splice(0);for(const f of r)f(now);document.getAnimations().forEach(a=>{try{a.pause();a.__t=(a.__t||0)+dt;a.currentTime=a.__t}catch(e){}})}})()"""
 GO="([s,dt])=>{scrollTo(0,s*(document.documentElement.scrollHeight-innerHeight));__step(dt/2);__step(dt/2)}"
 with sync_playwright() as p:
-    b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist']);c=b.new_context(viewport={'width':432,'height':768},device_scale_factor=2.5);g=c.new_page();g.add_init_script(INIT);g.goto('http://localhost:8123/')
+    b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist']);c=b.new_context(viewport={'width':432,'height':768},device_scale_factor=2.5);g=c.new_page();g.add_init_script(INIT);g.goto('http://localhost:8123/#intro')
     for _ in range(80):
         g.wait_for_timeout(150)
         if g.evaluate("document.body.classList.contains('d3')"):break

@@ -1,7 +1,7 @@
 import os
 HERE=os.path.dirname(os.path.abspath(__file__));OUT=HERE+'/out/';os.makedirs(OUT+'reel',exist_ok=True)
 import sys
-exec(open(HERE+'/accounts.py').read().split("    A=ctx();")[0].replace("if g.locator('[data-film=skip]').count()","if 0")+'''
+exec(open(HERE+'/accounts.py').read().split("    A=ctx();")[0].replace("if g.locator('.site').count():","g.goto('http://localhost:8123/#intro');g.reload();g.wait_for_timeout(2500)\n        if 0:")+'''
     for nm,w,h in(('p',390,844),('l',1280,720)):
         g=ctx(w,h);g.wait_for_timeout(2500);print(g.evaluate("[ui?.tab]") if 0 else g.locator('.film').count(),g.evaluate('document.documentElement.scrollHeight'))
         P=[0,.05,.1,.17,.2,.26,.31,.36,.41,.455,.5,.56,.6,.645,.68,.7,.73,.78,.83,.862,.9,1]

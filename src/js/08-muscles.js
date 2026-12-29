@@ -9,7 +9,7 @@ const beats=(e,a,b)=>e.x?(a.w||0)>(b.w||0)||(a.w||0)===(b.w||0)&&(a.r||0)>(b.r||
 // Best set ever for an exercise. skip is a set to leave out, so a new set can be compared with what came before it.
 function best(k,skip){let b=null;const e=EX[k];for(const h of hits())if(h.x.k===k)for(const q of h.d)if(q!==skip&&(q.r||q.w)&&(!b||beats(e,q,b)))b={w:q.w,r:q.r,on:h.id.slice(0,10)};return b}
 const setTxt=(e,q)=>(q.w?q.w+' kg × ':'')+(q.r??0)+(q.w&&unit(e)==='reps'?'':' '+unit(e));
-function records(){const h=hits().filter(counted);let o=`<div class="card"><div class="seg2">${[['best','Personal bests'],['hist','History']].map(([k,t])=>`<button data-rec="${k}" aria-pressed="${k===recs}">${t}</button>`).join('')}</div>`;
+function records(){const h=hits().filter(counted);let o=`<div class="card"><h2>Records</h2><div class="seg2">${[['best','Personal bests'],['hist','History']].map(([k,t])=>`<button data-rec="${k}" aria-pressed="${k===recs}">${t}</button>`).join('')}</div>`;
  if(!h.length)return o+'<p class="soft">Log your first workout and it will show up here.</p></div>';
  if(recs==='best'){const ks=[...new Set(h.map(x=>x.x.k))].map(k=>[k,best(k)]).filter(q=>q[1]).sort((a,b)=>a[1].on<b[1].on?1:-1);return o+ks.map(([k,b])=>`<div class="rec"><span>${EX[k].n}</span><b>${setTxt(EX[k],b)}</b><small>${nice(b.on)}</small></div>`).join('')+'</div>'}
  const by={};for(const x of h){const z=by[x.id]??={n:0,v:0};z.n+=x.d.length;const e=EX[x.x.k],two=e.k==='db'||e.l==='db0'?2:1;if(unit(e)==='reps')z.v+=x.d.reduce((a,q)=>a+(q.w||0)*(q.r||0)*two,0)}

@@ -12,3 +12,10 @@
 - A scroll-driven 3D opening for new visitors (replay it in Settings, or open the site with `#intro` when signed in): deadlift, plates loading, muscles lighting up, exercise cuts, falling plates.
 - In the app: a plate wipe when a workout starts, a slam for a new best, and a 3D finish with the total weight lifted.
 - All of it is skipped or stilled under reduced motion.
+
+**29 December 2026, landing page, laptop layout and studio 3D**
+
+- Landing page: one lifter travels down the page and does what each section is about: a deadlift you scroll through, eight exercises to pick and turn, plates that load with a slider, the five plans, and a muscle map. Same plate colours and Mona Sans.
+- Laptop: a top menu, a fixed 3D stage on the left and content on the right.
+- 3D: a studio made of light panels for reflections, steel hubs and moulded rings on the plates, knurled bars, shadows where things touch the floor, 2048 px textures, and a muscle tint that keeps the cloth folds. The bar now clears his legs in both deadlifts.
+- No motion or pinning under reduced motion.

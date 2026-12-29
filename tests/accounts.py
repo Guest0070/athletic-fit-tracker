@@ -16,7 +16,7 @@ with sync_playwright() as p:
             except U.HTTPError as e:z=e;s=e.code
             r.fulfill(status=s,headers=dict(z.headers.items()),body=z.read())
         g.route(API+'/**',h2);g.goto('http://localhost:8123/');g.wait_for_timeout(3000)
-        if g.locator('[data-film=skip]').count():g.evaluate("document.querySelector('[data-film=skip]').click()");g.wait_for_timeout(1100)
+        if g.locator('.site').count():g.click('.nv [data-acc=up]');g.wait_for_timeout(1100)
         return g
     def shot(g):f=OUT+f'a{len(shots)}.png';g.wait_for_timeout(900);g.screenshot(path=f);shots.append(f);assert g.evaluate('document.documentElement.scrollWidth')<=g.viewport_size['width']
     def sign(g,n,pw,code=None):

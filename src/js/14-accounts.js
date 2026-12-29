@@ -21,7 +21,8 @@ const fld=(id,l,x)=>`<label for="${id}">${l}</label><input id="${id}" ${x} requi
 function accountView(){const m=af.mode;
  if(m==='code')return`<div class="acct"><h1 class="plain">Save your recovery code</h1><p class="soft">If you forget your password, this code is the only way back in. Take a screenshot or paste it into your notes.</p><p class="rcode" id="rc">${af.code.match(/.{5}/g).join('-')}</p><button class="alt" data-acc="copy">Copy code</button><p role="status" id="anote" class="note"></p><button class="cta" data-acc="saved">I’ve saved it</button></div>`;
  const up=m==='up',re=m==='re';
- return`<div class="acct split">${stage('jack','Athletic','var(--yel)','<span>Athletic fit tracker</span>','Athletic fit tracker')}<div class="side"><h2 class="ttl">${up?'Create your account':re?'Reset your password':'Welcome back'}</h2><p class="soft">${up?'Your sets, weights and progress, on any phone.':re?'Use the recovery code you saved when you signed up.':'Sign in to pick up where you left off.'}</p>
+ const home='<button data-acc="site">Athletic fit tracker</button>';
+ return`<header class="ahd">${home}</header><div class="acct split">${stage('jack','Athletic','var(--yel)',home,'Athletic fit tracker')}<div class="side"><h2 class="ttl">${up?'Create your account':re?'Reset your password':'Welcome back'}</h2><p class="soft">${up?'Your sets, weights and progress, on any phone.':re?'Use the recovery code you saved when you signed up.':'Sign in to pick up where you left off.'}</p>
  <form id="af" novalidate>${fld('au','Username',`autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20" value="${/^[a-z0-9_.]*$/.test(af.name||'')?af.name||'':''}"`)}${re?fld('ac','Recovery code','autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30"'):''}${fld('ap',re?'New password':'Password',`type="password" autocomplete="${up||re?'new-password':'current-password'}" maxlength="200"`)}${up||re?'<p class="soft small">At least 8 characters.</p>':''}
  <p role="alert" id="anote" class="note">${af.note||''}</p><button class="cta" id="ago">${up?'Create account':re?'Reset password':'Sign in'}</button></form>
  <div class="links">${up?'<button data-acc="in">I already have an account</button>':'<button data-acc="up">Create an account</button>'}${m==='in'?'<button data-acc="re">Forgot password</button>':re?'<button data-acc="in">Back to sign in</button>':''}${ACCT?'':'<button data-acc="guest">Use without an account</button>'}<button data-film="play">Watch the intro</button></div>
@@ -45,6 +46,7 @@ $('main').addEventListener('submit',async ev=>{ev.preventDefault();if(af.busy)re
 $('main').addEventListener('click',async ev=>{const d=ev.target.closest('[data-acc]')?.dataset.acc;if(!d)return;
  if(d==='copy'){try{await navigator.clipboard.writeText($('rc').textContent);say('Copied. Paste it somewhere safe.')}catch{say('Couldn’t copy. Take a screenshot instead.')}}
  else if(d==='saved'){const f=af.first;af={mode:'in'};go({tab:f?'plan':'home'})}
+ else if(d==='site')go({tab:filmTo(),open:null});
  else if(d==='guest'){ls('afit-guest','1');go({tab:'home'})}
  else if(d==='fit-on'){say2('Opening Google…');try{location.href=(await call('POST','/fitbit/start',{})).url}catch(e){say2(e.message)}}
  else if(d==='fit-off'){say2('Disconnecting…');try{await call('POST','/fitbit/off',{});fit.on=false;fit.data=null;render()}catch(e){say2(e.message)}}

@@ -17,7 +17,7 @@ People can also mark knees, lower back or shoulders to go easy on, which swaps i
 | The app (`index.html`, 3D files) | GitHub Pages, from the `main` branch |
 | Accounts and saved workouts (`worker/`) | Cloudflare Worker `athletic-fit-accounts` with a D1 database |
 
-Pushing to `main` updates the app. The Worker is separate: run `npx wrangler deploy` inside `worker/` after changing it.
+`index.html` is built from `src/`: edit there, then run `python3 build.py`. `sh tests/all.sh` runs every check (needs Python with Playwright, and Node 22 or later). Pushing to `main` updates the app. The Worker is separate: run `npx wrangler deploy` inside `worker/` after changing it.
 
 ## Accounts
 
