@@ -6,7 +6,7 @@ A gym workout tracker for phones: five goals, a plan that adapts to your body in
 
 ## Goals and body info
 
-Athletic fit and Build muscle (5 days), Lose fat and Get stronger (4 days), Stay fit (3 days). Height and weight give a BMI, which adjusts cardio length, joint-friendly swaps and starting weights. Bands are 18.5, 23 and 27.5, from the WHO expert consultation on Asian populations (Lancet 2004). Under 18, BMI is not used. Lose fat is not offered to people who are underweight or under 18.
+Athletic fit and Build muscle (5 days), Lose fat and Get stronger (4 days), Stay fit (3 days). Height and weight give a BMI, which adjusts cardio length, joint-friendly swaps and starting weights. Bands are 18.5, 23 and 27.5, from the WHO expert consultation on Asian populations (Lancet 2004). A BMI from a body composition machine can be entered instead, along with body fat and muscle mass. Body fat of 25% or more for men and 32% or more for women counts as high (American Council on Exercise chart), so extra weight that is muscle doesn't change the plan. Under 18, BMI is not used. Lose fat is not offered to people who are underweight or under 18.
 
 People can also mark knees, lower back or shoulders to go easy on, which swaps in gentler exercises. Marking a day as Tired, or a short night or raised resting heart rate from a connected Fitbit, makes that day's workout lighter: about 10% less weight and one set less.
 
