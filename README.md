@@ -27,6 +27,20 @@ Pushing to `main` updates the app. The Worker is separate: run `npx wrangler dep
 
 `PEPPER` is a secret on the Worker and isn't in this repository. If it changes, every password and recovery code stops working.
 
+Several people can stay signed in on one phone and switch between their names on Home. Each has their own goal, body info and log.
+
+## Fitbit
+
+Reads steps, sleep, resting heart rate, active zone minutes and workouts from the Google Health API, for Fitbit Air and other bands in the Google Health app. The *Connect Fitbit* card stays hidden until the Worker has two secrets, `GOOGLE_ID` and `GOOGLE_SECRET`, from a Google Cloud OAuth client:
+
+1. In a Google Cloud project, enable the **Google Health API**.
+2. Set up the OAuth consent screen as **External**. Add the read-only scopes for activity and fitness, sleep, and health metrics and measurements.
+3. Create an OAuth client of type **Web application** with the redirect address `https://guest0070.github.io/athletic-fit-tracker/`.
+4. Add the client ID and secret to the Worker as secrets.
+5. Publish the consent screen to production. In testing mode, Google signs people out every 7 days. Unverified apps are limited to 100 people.
+
+Readings are passed to the phone and not stored. The Google sign-in is stored encrypted, and disconnecting revokes it.
+
 ## Credits
 
 3D character: Microsoft Rocketbox (MIT). 3D engine: three.js (MIT). Font: Figtree (OFL). See `licenses/`.

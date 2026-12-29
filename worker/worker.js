@@ -34,7 +34,7 @@ export default {
 async function body(req) {
   const t = await req.text();
   if (t.length > MAX_DOC + 500) throw new Stop(413, 'That is too large to save.');
-  try { const o = JSON.parse(t); if (o && typeof o === 'object' && ['name', 'key', 'code', 'id'].every(k => o[k] == null || typeof o[k] === 'string')) return o; } catch {}
+  try { const o = JSON.parse(t); if (o && typeof o === 'object' && ['name', 'key', 'code', 'id', 'state', 'day'].every(k => o[k] == null || typeof o[k] === 'string')) return o; } catch {}
   throw new Stop(400, 'Bad request.');
 }
 
@@ -62,6 +62,69 @@ async function who(req, db) {
     }
   }
   throw new Stop(401, 'Sign in again.');
+}
+
+// ---------- Fitbit, through the Google Health API (read only) ----------
+// Health readings pass straight through to the phone and are never stored here. Only the Google sign-in is kept, encrypted.
+const SCOPES = ['activity_and_fitness', 'sleep', 'health_metrics_and_measurements'].map(x => `https://www.googleapis.com/auth/googlehealth.${x}.readonly`).join(' ');
+const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b))), url64 = b => b64(b).replace(/[+]/g, '-').replace(/[/]/g, '_').replace(/=/g, '');
+const fitReady = env => !!(env.GOOGLE_ID && env.GOOGLE_SECRET);
+const appUrl = env => env.ORIGINS.split(',')[0] + '/athletic-fit-tracker/';
+const boxKey = async env => crypto.subtle.importKey('raw', await crypto.subtle.digest('SHA-256', enc.encode('fit|' + env.PEPPER)), 'AES-GCM', false, ['encrypt', 'decrypt']);
+async function lock(env, uid, t) {
+  const iv = rand(12);
+  return b64(iv) + '.' + b64(await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: enc.encode(uid) }, await boxKey(env), enc.encode(t)));
+}
+async function unlock(env, uid, t) {
+  const [iv, d] = t.split('.').map(x => Uint8Array.from(atob(x), c => c.charCodeAt(0)));
+  return new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv, additionalData: enc.encode(uid) }, await boxKey(env), d));
+}
+async function googleToken(env, form) {
+  const r = await fetch('https://oauth2.googleapis.com/token', { method: 'POST', body: new URLSearchParams({ client_id: env.GOOGLE_ID, client_secret: env.GOOGLE_SECRET, ...form }) });
+  return { ok: r.ok, ...(await r.json().catch(() => ({}))) };
+}
+async function fitDrop(env, uid) {
+  const f = await env.DB.prepare('SELECT rt FROM fit WHERE uid = ?').bind(uid).first();
+  await env.DB.prepare('DELETE FROM fit WHERE uid = ?').bind(uid).run();
+  if (f) try { await fetch('https://oauth2.googleapis.com/revoke', { method: 'POST', body: new URLSearchParams({ token: await unlock(env, uid, f.rt) }) }); } catch {}
+}
+async function fitAccess(env, uid) {
+  const f = await env.DB.prepare('SELECT * FROM fit WHERE uid = ?').bind(uid).first();
+  if (!f) throw new Stop(404, 'Fitbit isn’t connected.');
+  if (f.exp > Date.now() + 60e3) return unlock(env, uid, f.at);
+  const t = await googleToken(env, { grant_type: 'refresh_token', refresh_token: await unlock(env, uid, f.rt) });
+  if (!t.ok) {
+    if (t.error !== 'invalid_grant') throw new Stop(502, 'Google isn’t answering. Try again later.');
+    await env.DB.prepare('DELETE FROM fit WHERE uid = ?').bind(uid).run();
+    throw new Stop(410, 'Google signed you out. Connect Fitbit again in Settings.');
+  }
+  await env.DB.prepare('UPDATE fit SET at = ?, exp = ? WHERE uid = ?').bind(await lock(env, uid, t.access_token), Date.now() + t.expires_in * 1000, uid).run();
+  return t.access_token;
+}
+const iso = d => d && `${d.year}-${String(d.month).padStart(2, '0')}-${String(d.day).padStart(2, '0')}`;
+async function fitData(env, uid, day) {
+  const token = await fitAccess(env, uid), t0 = Date.parse(day + 'T00:00:00Z'), at = n => new Date(t0 + n * DAY).toISOString().slice(0, 10);
+  const civil = x => { const [year, month, d] = x.split('-').map(Number); return { date: { year, month, day: d } }; }, from = at(-13), to = at(1);
+  const get = async (type, how, extra) => {
+    const u = `https://health.googleapis.com/v4/users/me/dataTypes/${type}/dataPoints:${how}`, h = { Authorization: 'Bearer ' + token };
+    const r = how === 'dailyRollUp' ? await fetch(u, { method: 'POST', headers: { ...h, 'Content-Type': 'application/json' }, body: JSON.stringify({ range: { start: civil(from), end: civil(to) }, windowSizeDays: 1 }) })
+      : await fetch(u + '?' + new URLSearchParams({ filter: extra, pageSize: '25' }), { headers: h });
+    if (!r.ok) { console.error(type, r.status, (await r.text()).slice(0, 300)); throw new Error(String(r.status)); }
+    const o = await r.json();
+    return o.rollupDataPoints || o.dataPoints || [];
+  };
+  const span = (f, x = '') => `${f} >= "${from}" AND ${f} < "${to}"${x}`;
+  const all = await Promise.allSettled([get('steps', 'dailyRollUp'), get('active-zone-minutes', 'dailyRollUp'), get('daily-resting-heart-rate', 'reconcile', span('daily_resting_heart_rate.date')),
+    get('sleep', 'reconcile', span('sleep.interval.civil_end_time')), get('exercise', 'reconcile', span('exercise.interval.civil_start_time'))]);
+  if (all.every(x => x.status === 'rejected')) throw new Stop(502, 'Google Health didn’t send any data. Open the Google Health app once, then try again.');
+  const [steps, zone, rest, sleep, ex] = all.map(x => x.value || []), out = { steps: {}, zone: {}, rest: {}, sleep: {}, ex: [] };
+  for (const p of steps) if (p.steps) out.steps[iso(p.civilStartTime?.date)] = +p.steps.countSum || 0;
+  for (const p of zone) if (p.activeZoneMinutes) out.zone[iso(p.civilStartTime?.date)] = ['FatBurn', 'Cardio', 'Peak'].reduce((a, k) => a + (+p.activeZoneMinutes[`sumIn${k}HeartZone`] || 0), 0);
+  for (const p of rest) if (p.dailyRestingHeartRate) out.rest[iso(p.dailyRestingHeartRate.date)] = +p.dailyRestingHeartRate.beatsPerMinute;
+  for (const p of sleep) if (p.sleep && !p.sleep.metadata?.nap) { const d = iso(p.sleep.interval?.civilEndTime?.date); out.sleep[d] = (out.sleep[d] || 0) + (+p.sleep.summary?.minutesAsleep || 0); }
+  for (const { exercise: e } of ex) if (e) out.ex.push({ d: iso(e.interval?.civilStartTime?.date), n: String(e.displayName || 'Workout').slice(0, 40), min: Math.round((parseFloat(e.activeDuration) || (Date.parse(e.interval?.endTime) - Date.parse(e.interval?.startTime)) / 1000 || 0) / 60), hr: +e.metricsSummary?.averageHeartRateBeatsPerMinute || null, kcal: Math.round(e.metricsSummary?.caloriesKcal || 0) || null });
+  for (const k of ['steps', 'zone', 'rest', 'sleep']) delete out[k].undefined;
+  return out;
 }
 
 async function route(req, env) {
@@ -100,7 +163,8 @@ async function route(req, env) {
 
   if (at === 'GET /data') {
     const u = await who(req, db), r = await db.prepare('SELECT id, body FROM docs WHERE uid = ?').bind(u.uid).all();
-    return { name: u.name, docs: Object.fromEntries(r.results.map(d => [d.id, JSON.parse(d.body)])) };
+    const f = fitReady(env) && await db.prepare('SELECT 1 AS n FROM fit WHERE uid = ?').bind(u.uid).first();
+    return { name: u.name, fit: { ready: fitReady(env), on: !!f }, docs: Object.fromEntries(r.results.map(d => [d.id, JSON.parse(d.body)])) };
   }
 
   if (at === 'PUT /data') {
@@ -113,6 +177,33 @@ async function route(req, env) {
     return { ok: true };
   }
 
+  if (at.includes(' /fitbit')) {
+    const u = await who(req, db);
+    if (!fitReady(env)) throw new Stop(404, 'Fitbit isn’t set up yet.');
+    if (at === 'POST /fitbit/start') {
+      const state = hex(rand(32)), ver = url64(rand(48));
+      await db.batch([db.prepare('DELETE FROM fitlink WHERE exp < ? OR uid = ?').bind(Date.now(), u.uid), db.prepare('INSERT INTO fitlink (h, uid, ver, exp) VALUES (?, ?, ?, ?)').bind(await sha(state), u.uid, ver, Date.now() + WINDOW)]);
+      return { url: 'https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({ client_id: env.GOOGLE_ID, redirect_uri: appUrl(env), response_type: 'code', scope: SCOPES, access_type: 'offline', prompt: 'consent', state, code_challenge_method: 'S256', code_challenge: url64(await crypto.subtle.digest('SHA-256', enc.encode(ver))) }) };
+    }
+    if (at === 'POST /fitbit/finish') {
+      // The link must have been started by this same account, so nobody can attach their Fitbit to someone else's login.
+      const { code, state } = await body(req);
+      const l = await db.prepare('DELETE FROM fitlink WHERE h = ? AND uid = ? AND exp > ? RETURNING ver').bind(await sha(String(state)), u.uid, Date.now()).first();
+      if (!l || !code) throw new Stop(400, 'That Google link expired. Try connecting again.');
+      const t = await googleToken(env, { grant_type: 'authorization_code', code, redirect_uri: appUrl(env), code_verifier: l.ver });
+      if (!t.ok || !t.refresh_token) throw new Stop(502, 'Google didn’t finish the connection. Try again.');
+      await db.prepare('INSERT INTO fit (uid, rt, at, exp) VALUES (?, ?, ?, ?) ON CONFLICT (uid) DO UPDATE SET rt = excluded.rt, at = excluded.at, exp = excluded.exp').bind(u.uid, await lock(env, u.uid, t.refresh_token), await lock(env, u.uid, t.access_token), Date.now() + t.expires_in * 1000).run();
+      return { ok: true };
+    }
+    if (at === 'POST /fitbit/data') {
+      const { day } = await body(req);
+      if (!/^\d{4}-\d\d-\d\d$/.test(day) || !(Math.abs(Date.parse(day) - Date.now()) < 3 * DAY)) throw new Stop(400, 'Bad request.');
+      await limit(db, 'fit|' + u.uid, 60);
+      return fitData(env, u.uid, day);
+    }
+    if (at === 'POST /fitbit/off') { await fitDrop(env, u.uid); return { ok: true }; }
+  }
+
   if (at === 'POST /logout') {
     const u = await who(req, db);
     await db.prepare('DELETE FROM sess WHERE h = ?').bind(u.h).run();
@@ -123,7 +214,8 @@ async function route(req, env) {
     const u = await who(req, db), { key } = await body(req);
     await limit(db, 'del|' + u.uid, 10);
     if (!KEY.test(key) || await seal(env, u.uid + '|' + key) !== u.pw) throw new Stop(403, 'Wrong password.');
-    await db.batch(['docs WHERE uid', 'sess WHERE uid', 'users WHERE id'].map(q => db.prepare(`DELETE FROM ${q} = ?`).bind(u.uid)));
+    await fitDrop(env, u.uid);
+    await db.batch(['docs WHERE uid', 'sess WHERE uid', 'fitlink WHERE uid', 'users WHERE id'].map(q => db.prepare(`DELETE FROM ${q} = ?`).bind(u.uid)));
     return { ok: true };
   }
   throw new Stop(404, 'Not found.');
