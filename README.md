@@ -8,6 +8,8 @@ A gym workout tracker for phones: five goals, a plan that adapts to your body in
 
 Athletic fit and Build muscle (5 days), Lose fat and Get stronger (4 days), Stay fit (3 days). Height and weight give a BMI, which adjusts cardio length, joint-friendly swaps and starting weights. Bands are 18.5, 23 and 27.5, from the WHO expert consultation on Asian populations (Lancet 2004). Under 18, BMI is not used. Lose fat is not offered to people who are underweight or under 18.
 
+People can also mark knees, lower back or shoulders to go easy on, which swaps in gentler exercises. Marking a day as Tired, or a short night or raised resting heart rate from a connected Fitbit, makes that day's workout lighter: about 10% less weight and one set less.
+
 ## How it fits together
 
 | Part | Where |
@@ -26,8 +28,6 @@ Pushing to `main` updates the app. The Worker is separate: run `npx wrangler dep
 - Anyone can delete their account, with all its data, in Settings.
 
 `PEPPER` is a secret on the Worker and isn't in this repository. If it changes, every password and recovery code stops working.
-
-Several people can stay signed in on one phone and switch between their names on Home. Each has their own goal, body info and log.
 
 ## Fitbit
 
