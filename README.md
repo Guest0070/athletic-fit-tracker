@@ -43,4 +43,4 @@ Readings are passed to the phone and not stored. The Google sign-in is stored en
 
 ## Credits
 
-3D character: Microsoft Rocketbox (MIT). 3D engine: three.js (MIT). Font: Figtree (OFL). See `licenses/`.
+3D character: Microsoft Rocketbox (MIT). 3D engine: three.js (MIT). Font: Mona Sans (OFL). See `licenses/`.
