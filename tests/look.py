@@ -23,7 +23,7 @@ window.go=()=>Fig3D.load();
 
 # the exercise list lives inside the app's opening block
 MOVES = open(os.path.dirname(OUT[:-1]) + '/../src/js/01-moves.js', encoding='utf-8').read() + ';window.EX=EX}'
-YEL, RED, BLU, GRN, RUB = '#f8c51c', '#f0604f', '#86b5f0', '#3fb277', '#1d2023'
+YEL, RED, BLU, GRN, RUB = '#07121e', '#07121e', '#07121e', '#07121e', '#07121e'
 MUS = "{chest:1,abs:.35,back:.8,delF:.6,delR:.3,bi:1,tri:.15,quad:.7,ham:.45,glute:.9,calf:.2,add:0,abd:.5}"
 VIEWS = [
     ('dead', f"drawn('dead',.12,null,'{YEL}')"),

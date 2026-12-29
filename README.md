@@ -43,4 +43,4 @@ Readings are passed to the phone and not stored. The Google sign-in is stored en
 
 ## Credits
 
-3D character: Microsoft Rocketbox (MIT). 3D engine: three.js (MIT). Font: Mona Sans (OFL). See `licenses/`.
+Muscles: BodyParts3D, © The Database Center for Life Science, licensed under CC Attribution 4.0 International (fitted to our skeleton, simplified and split by fibre direction; the scripts are in `tools/muscles/`). Head, hands, shoes and skeleton: Microsoft Rocketbox (MIT). 3D engine: three.js (MIT). Font: Mona Sans (OFL). See `licenses/`.

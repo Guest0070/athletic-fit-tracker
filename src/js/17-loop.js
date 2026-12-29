@@ -12,8 +12,11 @@ function paint(){const id=shownKey();if(!id)return;const e=EX[id],h=$(inDock?'rf
 const PER={walk:1150,carry:1150,bike:1000,armc:2200,erg:2600,climb:1300,jack:1100};
 // A rep the way a lifter does it: about 2 s lowering, a short pause, about 1 s lifting.
 const IN='Lower slowly, breathe in',OUT='Lift, breathe out',LIFT=['bar','db','one','mac','bw'],soft=x=>x*x*(3-2*x);
+// Speed through a rep, added up into position: a lift slows at the hard point just before half-way, and lowering is steady and controlled.
+const pace=v=>{const o=[0];for(let i=1;i<=60;i++)o.push(o[i-1]+v((i-.5)/60));return x=>{const f=Math.min(60,Math.max(0,x*60)),i=Math.min(59,f|0);return(o[i]+(o[i+1]-o[i])*(f-i))/o[60]}};
+const lift=pace(x=>Math.sin(Math.PI*x)**.75*(1-.45*Math.exp(-(((x-.42)/.14)**2)))),lower=pace(x=>Math.sin(Math.PI*x)**.45);
 function rep(e,id,t){const dn=d3&&Fig3D.down(id),A=dn?2100:1100,B=dn?1100:2100,H=350,x=t%(A+B+2*H);
- if(x<A)return[soft(x/A),dn?IN:OUT];if(x<A+H)return[1,'Pause'];if(x<A+H+B)return[1-soft((x-A-H)/B),dn?OUT:IN];return[0,'Reset']}
+ if(x<A)return[(dn?lower:lift)(x/A),dn?IN:OUT];if(x<A+H)return[1,'Pause'];if(x<A+H+B)return[1-(dn?lift:lower)((x-A-H)/B),dn?OUT:IN];return[0,'Reset']}
 function hold(t){const x=t%7000;return x<1600?[soft(x/1600),'Ease in']:x<5400?[1,'Hold and breathe']:[1-soft((x-5400)/1600),'Ease out']}
 function frame(t){const dt=Math.min(60,t-prev);prev=t;if(ui.tab==='film'||ui.tab==='fin'){(ui.tab==='film'?filmFrame:finFrame)(dt);return requestAnimationFrame(frame)}if(ui.tab==='site'){siteFrame(dt);return requestAnimationFrame(frame)}if(d3)place();const id=running()&&shownKey();if(d3&&yawTo!=null){const y=Fig3D.yaw(),d=yawTo-y;if(Math.abs(d)<.01){Fig3D.yaw(yawTo);yawTo=null}else Fig3D.yaw(y+d*Math.min(1,dt/130));if(!running())paint()}
  if(id){clock+=dt*(slow?.5:1);const e=EX[id],loop=d3&&Fig3D.loop(id);let cue='';

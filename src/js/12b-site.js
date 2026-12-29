@@ -17,11 +17,11 @@ function siteView(){SITE.at=null;SITE.key='';
  <section class="sm" id="muscles"><h2>See what each lift trains</h2>${stg('muscles','3D body with the chosen muscles lit')}<div class="stx"><p>In the app, muscles light up as you log your sets.</p>${picks('sm',GLOW.map(g=>g[0]),SITE.mus)}</div></section>
  <section class="sa"><h2>It adapts</h2><ul>${ADAPT.map(a=>`<li><b>${a[0]}</b>${a[1]}</li>`).join('')}</ul></section>
  <section class="se"><h2>Your next workout is ready.</h2>${siteCta()}</section>
- <footer><a href="privacy.html">Privacy</a><button data-film="play">Watch the intro</button><p>3D character from the Microsoft Rocketbox library (MIT). three.js (MIT). Mona Sans font (OFL).</p></footer></div>`}
+ <footer><a href="privacy.html">Privacy</a><button data-film="play">Watch the intro</button><p>Muscles from BodyParts3D, © The Database Center for Life Science, licensed under CC Attribution 4.0 International, adapted. Head, hands and skeleton from Microsoft Rocketbox (MIT). three.js (MIT). Mona Sans font (OFL).</p></footer></div>`}
 // What a stage shows right now, and the camera that fits it into a box of that shape.
 function stShot(n,w,h){const A=w/h,dist=(tall,wide)=>Math.max(tall,wide/A)/.48/(A<1?Math.min(1.5,.62/A):1),o={t:0,side:0,up:0,fov:27,el:.1};
  if(n==='hero'){const s=calm?1:es(cl(SITE.hero/.9));return{...o,id:'dead',p:s,az:lerp(30,62,s)*RD,ty:82,dist:dist(216,202)}}
- if(n==='ex')return{...o,id:MOVES[SITE.ex][0],fit:1,p:calm?1:(1-Math.cos(SITE.clock/1500*Math.PI))/2,yaw:SITE.yaw};
+ if(n==='ex')return{...o,id:MOVES[SITE.ex][0],load:MOVES[SITE.ex][0]==='curl'?.25:.75,fit:1,p:calm?1:(1-Math.cos(SITE.clock/1500*Math.PI))/2,yaw:SITE.yaw};
  if(n==='plates')return{...o,id:'squat',p:0,load:SITE.load,az:62*RD,ty:96,dist:dist(205,200)};
  const m={};GLOW.forEach(([,l],i)=>l.forEach(k=>m[k]=i===SITE.mus?1:0));return{...o,id:'map',p:0,grey:1,floor:0,mus:m,az:90*RD+SITE.turn,ty:92,dist:dist(200,95)}}
 const sizeOf=el=>el.clientWidth+'x'+el.clientHeight;

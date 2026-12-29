@@ -114,10 +114,11 @@ const sdir=(a,b,p)=>{const q=Q().slerp(Q().setFromUnitVectors(a,b),p);return a.c
 const out={grip:{L:V(),R:V()},ax:{L:V(),R:V()},ankle:{L:V(),R:V()},hip:V(),fr:V(),up:V(),sh:V(),shin:V(),kneeL:V(),kneeR:V()};
 // The two end positions are solved first. In between, bones rotate from one to the other, the way joints do.
 function ends(k){k.E=null;const E=[];for(const p of k.m?[0,k.m[0],1]:[0,1]){const o={p,L:{},R:{}};solve(k,p,0,o);E.push(o)}k.E=E}
+let sway=0,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function solve(k,p,time=0,cap=null){
  let lo,hi,lp=0;const live=!cap&&k.E&&!(k.gait||k.spin||k.ac||k.arc);if(live){const E=k.E,i=E.length>2&&p>E[1].p?1:0;lo=E[i];hi=E[i+1];lp=(p-lo.p)/(hi.p-lo.p)}
  const v=k.a.map((x,i)=>mix(x,k.b[i],p)),up=k.up||0,ph=time*2*Math.PI;if(k.gait)v[1]+=1.5*Math.cos(2*ph);
- const hip=V(v[0],v[1]+up,0),t=v[2],c=val(k.c,p),yq=k.rl?ax(V(0,1,0),-k.rl*rad):Q(),tq=a=>ax(Zx,-a*rad).multiply(yq);
+ const hip=V(v[0],v[1]+up,0),t=v[2]+(cap?0:sway),c=val(k.c,p),yq=k.rl?ax(V(0,1,0),-k.rl*rad):Q(),tq=a=>ax(Zx,-a*rad).multiply(yq);
  const Rp=tq(t-c*.6),R1=tq(t),R2=tq(t+c*.6),hd=k.hd?val(k.hd,p):Math.abs(t)>68?t+c*.6:t*.45+c*.8;
  if(live&&k.gl){const td=sdir(lo.R.th,hi.R.th,lp),sd=sdir(lo.R.sh,hi.R.sh,lp),o=J.thighR.clone().sub(J.pelvis).applyQuaternion(Rp);hip.set(v[6],v[7]+up+ANK,0).addScaledVector(sd,-rest.R.sh.length()).addScaledVector(td,-rest.R.th.length()).sub(o);hip.z=0}
  set('pelvis',hip,Rp);set('sp1',child('pelvis','sp1'),R1);set('spm',child('sp1','spm'),R1.clone().slerp(R2,.5));set('sp2',child('spm','sp2'),R2);
@@ -170,7 +171,7 @@ function solve(k,p,time=0,cap=null){
 
 // ---------- Scene ----------
 const TH=['chest','abs','back','delF','delR','bi','tri','quad','ham','glute','calf','add','abd'],MAP={shoulder:['delF','delR'],rear:['delR']};
-let floor,ren,scene,cam,body,geo,tex,uni={mA:{value:[0,1,2,3,4].map(()=>V())},mT:{value:null},uG:{value:0}},gear,dyn=[],cur,key,key1,rig,W=0,Hh=0,yaw=0,frame0={c:V(),r:90},ok=false,mats;
+let pool,floor,ren,scene,cam,body,geo,tex,uni={uT:{value:null},uN:{value:1},uK:{value:0},uG:{value:0},uC:{value:0},uB:{value:0}},act=new Float32Array(13),gear,dyn=[],cur,key,key1,rig,W=0,Hh=0,yaw=0,frame0={c:V(),r:90},ok=false,mats;
 const lin=h=>new T.Color(h).convertSRGBToLinear();
 // A photo studio built in code: a dark room, a softbox overhead, a strip box at each side and a warm panel in front. Metal and rubber reflect it.
 function studio(){
@@ -191,21 +192,45 @@ function contactInit(){
  plane.rotation.x=Math.PI/2;plane.renderOrder=1;scene.add(plane);
  ct={a,b,view,blur,qs,qc:new T.OrthographicCamera(-1,1,1,-1,0,1),plane,skin:depth(true),solid:depth(false),mats:new Map(),stale:true,n:0}}
 function contact(){
- ct.plane.visible=floor.visible;if(!floor.visible||(!ct.stale&&ct.n++%every))return;ct.stale=false;
+ ct.plane.visible=pool.visible=floor.visible;if(!floor.visible||(!ct.stale&&ct.n++%every))return;ct.stale=false;
  // With a mat down, the shadows belong on top of it.
  const mat=gear.children.find(o=>o.userData.mat),y=mat?1.7:.12,x=bone.pelvis.p.x;ct.view.position.set(x,y-.1,0);ct.plane.position.set(x,y,0);
- const hidden=[floor,ct.plane,mat,flock].filter(o=>o&&o.visible);hidden.forEach(o=>o.visible=false);
+ const hidden=[floor,pool,ct.plane,mat,flock].filter(o=>o&&o.visible);hidden.forEach(o=>o.visible=false);
  scene.traverse(o=>{if(o.isMesh&&o.visible){ct.mats.set(o,o.material);o.material=o.isSkinnedMesh?ct.skin:ct.solid}});
  ren.shadowMap.autoUpdate=false;ren.setRenderTarget(ct.a);ren.render(scene,ct.view);
  ct.mats.forEach((m,o)=>o.material=m);ct.mats.clear();hidden.forEach(o=>o.visible=true);
  for(const r of[2.6,1.1])for(const[from,to,dx,dy]of[[ct.a,ct.b,r,0],[ct.b,ct.a,0,r]]){ct.blur.uniforms.t.value=from.texture;ct.blur.uniforms.d.value.set(dx/CS,dy/CS);ren.setRenderTarget(to);ren.render(ct.qs,ct.qc)}
- ren.setRenderTarget(null);ren.shadowMap.autoUpdate=true}
+ ren.setRenderTarget(null)}
+// How long a muscle is right now, measured along five points carried by the bones it is attached to.
+let parts,PT,tense=1;
+const span=p=>{let L=0,a=null;for(const[v,w]of p.line){const x=V();for(const[b,k]of w)x.addScaledVector(v.clone().sub(J[b]).applyQuaternion(bone[b].q).add(bone[b].p),k);if(a)L+=a.distanceTo(x);a=x}return L};
+// Which muscles light up for each name used in the exercise list, and how strongly.
+const FIRE={chest:[['chest',1]],abs:[['abs',1],['obl',.6],['ser',.35]],back:[['lat',1],['trap',.8],['rot',.7],['ere',.45]],delF:[['delF',1],['delM',.7]],delR:[['delR',1],['delM',.7],['trap',.35]],bi:[['bi',1],['brs',.8],['fore',.3]],tri:[['tri',1]],quad:[['quad',1]],ham:[['ham',1]],glute:[['glute',1],['gmed',.6]],calf:[['calf',1],['sol',.8]],add:[['add',1],['sar',.4]],abd:[['gmed',1]]};
+let fT=0;
+function flex(map){const g={},now=performance.now(),dt=now-fT;fT=now;TH.forEach((t,i)=>{if(act[i])for(const[n,k]of FIRE[t])g[n]=Math.max(g[n]||0,act[i]*k)});const d=PT.image.data;
+ parts.forEach((p,i)=>{let sh=0;if(p.len){const L=span(p),r=Math.min(1.5,Math.max(.6,L/p.len));sh=1/Math.sqrt(r)-1;
+  // Shortening under load burns brighter than lowering it.
+  if(dt>0&&dt<120&&p.k===key){const v=(p.L-L)/p.len/dt*1000,to=Math.max(0,Math.min(1,.45+v*2.2));p.e+=(to-p.e)*Math.min(1,dt/140)}else p.e=.6;p.L=L;p.k=key}const on=g[p.g]||0,T1=map?1:Math.min(1.12,.6+Math.max(-.1,sh)*1.5+(p.e||0)*.42);
+  // Shorter means thicker, as in life: the volume stays about the same. A muscle that is working swells a little more.
+  d[i*4]=on*T1;d[i*4+1]=Math.max(-.7,Math.min(1.7,sh*Math.min(3.4,p.ns/40)*1.5))+(map?0:on*(.14+(p.e||0)*.2));d[i*4+2]=p.ns});PT.needsUpdate=true}
+// The glow: only the lit fibres are drawn again, small, then blurred and added on top.
+let gw,lastK;function glowInit(){const rt=()=>new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType}),vs='varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',qs=new T.Scene(),bl=new T.ShaderMaterial({uniforms:{t:{value:null},d:{value:new T.Vector2()}},vertexShader:vs,fragmentShader:'uniform sampler2D t;uniform vec2 d;varying vec2 v;void main(){vec3 a=texture2D(t,v).rgb*.196;for(int i=1;i<5;i++){float w=i<2?.175:i<3?.121:i<4?.065:.041;a+=(texture2D(t,v+d*float(i)).rgb+texture2D(t,v-d*float(i)).rgb)*w;}gl_FragColor=vec4(a,1.);}',depthTest:false,depthWrite:false,blending:T.NoBlending}),
+  ad=new T.ShaderMaterial({uniforms:{a:{value:null},b:{value:null},k:{value:.95}},vertexShader:vs,fragmentShader:'uniform sampler2D a,b;uniform float k;varying vec2 v;void main(){vec3 c=(texture2D(a,v).rgb*.55+texture2D(b,v).rgb*1.15)*k;c=1.-exp(-c);gl_FragColor=vec4(c,max(c.b,c.g)*.55);}',transparent:true,depthTest:false,depthWrite:false,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcColorFactor,blendSrcAlpha:T.OneFactor,blendDstAlpha:T.OneMinusSrcAlphaFactor}),q=new T.Mesh(new T.PlaneGeometry(2,2),bl);q.frustumCulled=false;qs.add(q);
+ gw={a:rt(),b:rt(),c:rt(),d:rt(),qs,q,bl,ad,cam:new T.Camera(),blk:new T.MeshBasicMaterial({color:0}),m:new Map(),w:0,h:0}}
+function glow(fresh){if(!gw)glowInit();const s=ren.getSize(new T.Vector2()),w=Math.max(8,s.x/2.5|0),h=Math.max(8,s.y/2.5|0);if(gw.w!==w||gw.h!==h){gw.w=w;gw.h=h;gw.a.setSize(w,h);gw.b.setSize(w,h);gw.c.setSize(w>>2,h>>2);gw.d.setSize(w>>2,h>>2)}
+ if(fresh){const hid=[floor,ct.plane,pool].filter(o=>o.visible);hid.forEach(o=>o.visible=false);scene.traverse(o=>{if(o.isMesh&&!o.isSkinnedMesh){gw.m.set(o,o.material);o.material=gw.blk}});
+ const cc=ren.getClearColor(new T.Color()).clone(),ca=ren.getClearAlpha(),tm=ren.toneMapping;ren.setClearColor(0,1);ren.toneMapping=T.NoToneMapping;ren.shadowMap.autoUpdate=false;uni.uK.value=1;ren.setRenderTarget(gw.a);ren.render(scene,cam);uni.uK.value=0;
+ gw.m.forEach((m,o)=>o.material=m);gw.m.clear();hid.forEach(o=>o.visible=true);
+ const pass=(from,to,dx,dy)=>{gw.q.material=gw.bl;gw.bl.uniforms.t.value=from.texture;gw.bl.uniforms.d.value.set(dx,dy);ren.setRenderTarget(to);ren.render(gw.qs,gw.cam)};
+ pass(gw.a,gw.b,1.2/w,0);pass(gw.b,gw.a,0,1.2/h);pass(gw.a,gw.c,2.6/w,0);pass(gw.c,gw.d,0,4.2/h);pass(gw.d,gw.c,4.2/w,0);pass(gw.c,gw.d,0,7/h);pass(gw.d,gw.c,7/w,0);
+ ren.setRenderTarget(null);ren.setClearColor(cc,ca);ren.toneMapping=tm;ren.shadowMap.autoUpdate=true}
+ const ac=ren.autoClear,tm=ren.toneMapping;ren.toneMapping=T.NoToneMapping;ren.autoClear=false;gw.q.material=gw.ad;gw.ad.uniforms.a.value=gw.a.texture;gw.ad.uniforms.b.value=gw.c.texture;ren.render(gw.qs,gw.cam);ren.autoClear=ac;ren.toneMapping=tm}
 // The lights turn with the camera, so the outline stays separated from the page colour at any angle.
-function render(){rig.rotation.y=Math.atan2(cam.position.x,cam.position.z);contact();ren.render(scene,cam)}
+function render(){rig.rotation.y=Math.atan2(cam.position.x,cam.position.z);{const s=performance.now()/1000%1000;uni.uC.value=s;uni.uB.value=calm?0:.5+.5*Math.sin(s*1.75)+.12*Math.sin(s*3.5);sway=calm?0:.45*Math.sin(s*.83)+.25*Math.sin(s*1.37+1)}flex(uni.uG.value);ren.getDrawingBufferSize(pool.material.uniforms.r.value);contact();tickN++;ren.shadowMap.autoUpdate=every<3||tickN%3===0||key!==lastK;const fresh=soft<2||tickN%2===0||key!==lastK;lastK=key;ren.render(scene,cam);glow(fresh)}
 function shadowSize(w,h){const n=!slowed&&(window.devicePixelRatio||1)>1&&w*h>4e5?2048:1024;if(n>key1.shadow.mapSize.x){key1.shadow.mapSize.set(n,n);if(key1.shadow.map){key1.shadow.map.dispose();key1.shadow.map=null}}}
 // Phones: if 40 frames average over 24 ms, sharpness steps down to 1, then contact shadows update every third frame. Never back up.
-let cap=2,every=1,slowed=false,last=0,sum=0,count=0;
-function watch(){const t=performance.now(),d=t-last;last=t;if(d>250)return;sum+=d;if(++count<40)return;const avg=sum/count;sum=count=0;if(avg<=24)return;slowed=true;const pr=ren.getPixelRatio();if(pr>1)cap=Math.max(1,pr-.25);else every=3;
+let soft=1,tickN=0,cap=2,every=1,slowed=false,last=0,sum=0,count=0;
+function watch(){const t=performance.now(),d=t-last;last=t;if(d>250)return;sum+=d;if(++count<40)return;const avg=sum/count;sum=count=0;if(avg<=24)return;slowed=true;const pr=ren.getPixelRatio();if(pr>1)cap=Math.max(1,pr-.25);else if(every<3)every=3;else soft=2;
  if(key1.shadow.mapSize.x>1024){key1.shadow.mapSize.set(1024,1024);if(key1.shadow.map){key1.shadow.map.dispose();key1.shadow.map=null}}}
 // Fine diagonal grooves for the grip of a bar.
 function knurlMap(rx,ry){const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,32,32);x.strokeStyle='#000';x.lineWidth=5;for(const d of[-32,0,32]){x.beginPath();x.moveTo(d,0);x.lineTo(d+32,32);x.moveTo(d+32,0);x.lineTo(d,32);x.stroke()}
@@ -217,28 +242,45 @@ function init(){
  const lamp=(c,i,x,y,z)=>{const l=new T.DirectionalLight(c,i);l.position.set(x,y,z);rig.add(l);return l};
  key1=lamp('#ffedd8',1.45,60,400,105);key1.castShadow=true;key1.shadow.mapSize.set(1024,1024);Object.assign(key1.shadow.camera,{left:-170,right:170,top:230,bottom:-110,near:50,far:800});key1.shadow.bias=-.0006;key1.shadow.normalBias=.8;key1.shadow.radius=9;
  lamp('#e4e9ee',.22,-230,90,200);lamp('#ffffff',1.15,-240,170,-170);lamp('#f2f6ff',.75,250,140,-190);
- const fl=new T.Mesh(new T.CircleGeometry(300,48),new T.ShadowMaterial({opacity:.085,depthWrite:false}));fl.material.onBeforeCompile=q=>{q.vertexShader='varying vec2 vF;\n'+q.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvF=uv-.5;');q.fragmentShader='varying vec2 vF;\n'+q.fragmentShader.replace('#include <fog_fragment>','#include <fog_fragment>\ngl_FragColor.a*=smoothstep(.5,.22,length(vF));')};fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;scene.add(fl);floor=fl;contactInit();
- geo=new T.BufferGeometry();const p16=dec(B.p,Int16Array),pos=new Float32Array(p16.length);for(let i=0;i<pos.length;i++)pos[i]=p16[i]/100;
- geo.setAttribute('position',new T.BufferAttribute(pos,3));geo.setIndex(new T.BufferAttribute(dec(B.i,Uint16Array),1));const si=dec(B.s,Uint8Array),sw=dec(B.w,Uint8Array),fw=new Float32Array(sw.length);for(let i=0;i<sw.length;i+=4){const t=sw[i]+sw[i+1]+sw[i+2]+sw[i+3]||1;for(let j=0;j<4;j++)fw[i+j]=sw[i+j]/t}
- geo.setAttribute('skinIndex',new T.BufferAttribute(new Uint16Array(si),4));geo.setAttribute('skinWeight',new T.BufferAttribute(fw,4));
- geo.setAttribute('normal',new T.BufferAttribute(dec(B.q,Int8Array),3,true));geo.setAttribute('uv',new T.BufferAttribute(dec(B.u,Uint16Array),2,true));geo.addGroup(0,B.nb,0);geo.addGroup(B.nb,geo.index.count-B.nb,1);
- // Skin lets a little warm light round the edge of its own shadow.
- const wrap=T.ShaderChunk.lights_physical_pars_fragment.replace('vec3 irradiance = dotNL * directLight.color;','vec3 irradiance = dotNL * directLight.color;\n reflectedLight.directDiffuse+=gSkin*(saturate((dot(geometry.normal,directLight.direction)+.45)/1.45)-dotNL)*directLight.color*material.diffuseColor*vec3(.34,.07,.035);');
- const grey='gSkin=texture2D(roughnessMap,vUv).r*(1.-uG);{float g=dot(diffuseColor.rgb,vec3(.3,.6,.1));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.27,.29,.31)*(.3+g*1.1),uG);}';
- // In an exercise the worked muscle is tinted, so folds and skin still show; cloth takes the tint more gently. On the grey map it is lit strongly.
- const paint=grey+'float hh=mus(vUv);{float l=dot(diffuseColor.rgb,vec3(.3,.6,.1));vec3 sk=mix(diffuseColor.rgb,vec3(.4,.014,.006)*(.3+l*1.8),hh*.76),cl=diffuseColor.rgb*mix(vec3(1.),vec3(.4,.032,.024),hh*.94)+vec3(.2,.006,.004)*hh*(1.-smoothstep(.05,.3,l)),ex=mix(cl,sk,gSkin);vec3 mp=mix(diffuseColor.rgb,vec3(.8,.028,.012)*(.55+l*.55),hh*.92);diffuseColor.rgb=mix(ex,mp,uG);}';
- const head=mus=>'float gSkin=0.;uniform float uG;'+(mus?'uniform sampler2D mT;uniform vec3 mA[5];float mus(vec2 u){float h=0.;for(int j=0;j<5;j++){float c=mod(float(j),3.),r=floor(float(j)/3.);h=max(h,dot(smoothstep(vec3(.1),vec3(.86),texture2D(mT,vec2((clamp(u.x,.002,.998)+c)/3.,1.-(clamp(1.-u.y,.002,.998)+r)/2.)).rgb),mA[j]));}return clamp(h,0.,1.);}':'')+'\n';
- const skin=(map,normalMap,roughnessMap,mus)=>{const m=new T.MeshStandardMaterial({map,normalMap,roughnessMap,roughness:1,metalness:0,skinning:true,envMap:env,envMapIntensity:.55});m.normalScale.set(.9,.9);
-  m.onBeforeCompile=s=>{Object.assign(s.uniforms,uni);let f=s.fragmentShader.replace('#include <lights_physical_pars_fragment>',wrap).replace('#include <map_fragment>','#include <map_fragment>\n'+(mus?paint:grey));if(mus)f=f.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vec3(.3,.012,.0)*hh*mix(.08,1.,uG);');s.fragmentShader=head(mus)+f};
-  m.customProgramCacheKey=()=>mus?'body':'head';return m};
- uni.mT.value=tex.mus;const m=[skin(tex.body,tex.bodyN,tex.bodyR,1),skin(tex.head,tex.headN,tex.headR,0)];
- const bones=B.bones.map(()=>new T.Bone()),root=new T.Group();bones.forEach(b=>root.add(b));const inv=B.bones.map(n=>new T.Matrix4().makeTranslation(-J[n].x,-J[n].y,-J[n].z));
- body=new T.SkinnedMesh(geo,m);body.frustumCulled=false;body.castShadow=body.receiveShadow=true;scene.add(root);scene.add(body);body.bind(new T.Skeleton(bones,inv),new T.Matrix4());B.bones.forEach((n,i)=>bone[n].o=bones[i]);
+ const fl=new T.Mesh(new T.CircleGeometry(300,48),new T.ShadowMaterial({opacity:.085,depthWrite:false}));fl.material.onBeforeCompile=q=>{q.vertexShader='varying vec2 vF;\n'+q.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvF=uv-.5;');q.fragmentShader='varying vec2 vF;\n'+q.fragmentShader.replace('#include <fog_fragment>','#include <fog_fragment>\ngl_FragColor.a*=smoothstep(.5,.22,length(vF));')};fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;scene.add(fl);floor=fl;pool=new T.Mesh(new T.PlaneGeometry(420,420),new T.ShaderMaterial({uniforms:{r:{value:new T.Vector2(1,1)}},vertexShader:'varying vec2 v;void main(){v=uv-.5;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform vec2 r;varying vec2 v;void main(){vec2 e=gl_FragCoord.xy/r*2.-1.;e.y=min(e.y,0.);float d=length(v)*2.;float a=pow(max(0.,1.-d),1.8)*(1.-smoothstep(.3,1.,length(e)));gl_FragColor=vec4(vec3(.1,.27,.42)*a,a*.5);}',transparent:true,depthWrite:false,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor}));pool.rotation.x=-Math.PI/2;pool.position.y=-.05;pool.renderOrder=-1;scene.add(pool);contactInit();
+ // Every muscle is its own mesh, from a real man's anatomy. Each vertex knows its place across (q.xy) and along (q.z) its muscle's fibres.
+ {const h=tex.h,at=(k,A)=>new A(tex.b,tex.o+h.lay[k][0],h.lay[k][1]),nv=h.v;geo=new T.BufferGeometry();const sk=(k,A,n,sc)=>{const a=at(k,A),o=new Float32Array(nv*n);for(let i=0;i<nv;i++)for(let c=0;c<n;c++)o[i*n+c]=a[i*4+c]*sc;return new T.BufferAttribute(o,n)};
+ geo.setAttribute('position',sk('p',Int16Array,3,.01));geo.setAttribute('normal',new T.InterleavedBufferAttribute(new T.InterleavedBuffer(at('n',Int8Array),4),3,0,true));geo.setAttribute('fq',sk('q',Int16Array,3,1));{const a=geo.attributes.fq.array;for(let i=0;i<a.length;i+=3){a[i]/=200;a[i+1]/=200;a[i+2]/=32000}}
+ geo.setAttribute('fm',new T.BufferAttribute(at('m',Uint8Array),4));geo.setAttribute('skinIndex',new T.BufferAttribute(at('s',Uint8Array),4));geo.setAttribute('skinWeight',new T.BufferAttribute(at('w',Uint8Array),4,true));geo.setIndex(new T.BufferAttribute(at('i',nv<65536?Uint16Array:Uint32Array),1));
+ parts=h.parts.map(p=>({g:p.g,ns:p.ns,line:p.line.map(([v,w])=>[V(...v),w.map(([b,k])=>[B.bones[b],k])]),len:0,a:0,b:0}));}
+ PT=new T.DataTexture(new Float32Array(parts.length*4),parts.length,1,T.RGBAFormat,T.FloatType);uni.uT.value=PT;uni.uN.value=parts.length;
+ const bones=B.bones.map(()=>new T.Bone()),root=new T.Group();bones.forEach(b=>root.add(b));const inv=B.bones.map(n=>new T.Matrix4().makeTranslation(-J[n].x,-J[n].y,-J[n].z));B.bones.forEach((n,i)=>bone[n].o=bones[i]);
+ B.bones.forEach(n=>{bone[n].p.copy(J[n]);bone[n].q.set(0,0,0,1)});for(const p of parts)p.len=span(p);
+ const flesh=new T.MeshStandardMaterial({color:'#ffffff',roughness:.5,metalness:0,skinning:true,envMap:env,envMapIntensity:.7});flesh.extensions={derivatives:true};
+ flesh.onBeforeCompile=q=>{Object.assign(q.uniforms,uni);
+  q.vertexShader='attribute vec3 fq;attribute vec4 fm;uniform sampler2D uT;uniform float uN;uniform float uB;varying vec3 vQ;varying vec3 vM;varying vec2 vS;varying float vB;\n'+q.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+ vec4 pt=texture2D(uT,vec2((fm.x+.5)/uN,.5));vQ=fq;vM=vec3(fm.y,fm.z,fm.x);vS=pt.xz;float belly=pow(max(0.,sin(3.14159*clamp(fq.z*.92+.02,0.,1.))),1.3);vB=pt.y*belly;
+ transformed+=objectNormal*vB;{float up=smoothstep(104.,126.,position.y)*smoothstep(150.,140.,position.y)*smoothstep(26.,16.,abs(position.z));transformed+=vec3(.55,.35,sign(position.z)*.3)*uB*up*(fm.z<1.5||fm.y>26.5?1.:0.);}`);
+  q.fragmentShader='uniform float uK;uniform float uG;uniform float uC;varying vec3 vQ;varying vec3 vM;varying vec2 vS;varying float vB;float gGl;vec3 gE;float h1(float n){return fract(sin(n*127.1)*43758.5453);}\n'+q.fragmentShader.replace('#include <map_fragment>',`
+ float on=vS.x,k=vM.x,t=vQ.z,ln=0.,fib=0.,hs=0.;vec3 col;gE=vec3(0.);gGl=0.;
+ float ten=smoothstep(.1,.0,t)+smoothstep(.9,1.,t);
+ if(vM.y<1.5){
+  float a=atan(vQ.y,vQ.x),n=vS.y*(vM.y<.5?1./6.28318:1.),s=a*n;s+=.5*sin(t*7.+a*3.)+.25*sin(t*17.+a*9.);
+  float w=max(length(vec2(dFdx(a),dFdy(a)))*n,1e-4);if(w>n*.5)w=1.;
+  float f1=abs(fract(s)-.5)*2.,f2=abs(fract(s/6.+.13)-.5)*2.;float k1=1.-smoothstep(.22,.6,w),k2=1.-smoothstep(.25,.7,w/6.);
+  fib=mix(.62,1.-f1*f1*f1,k1);float bun=1.0-pow(f2,5.0);bun=mix(0.80,bun,k2);hs=fib*0.35*(1.-smoothstep(.12,.4,w))+bun*1.1*(1.-smoothstep(.12,.45,w/6.));ln=fib*bun;
+  float id=floor(s),rn1=h1(id+vM.z*17.),rn2=h1(id*1.7+vM.z*5.);
+  float run=fract(t*(1.4+rn2*1.3)-uC*(.16+.22*rn1)+rn1*7.),dash=smoothstep(.0,.05,run)*smoothstep(.05+.22*rn2,.03,run)*step(.45,rn1)*(1.-f1*f1)*k1;
+  vec3 rest=mix(vec3(.007,.013,.024),vec3(.066,.1,.148),ln);vec3 td=mix(vec3(.03,.045,.066),vec3(.12,.16,.21),ln);
+  col=mix(rest,td,ten*.75);vec3 lit=mix(vec3(.02,.16,.27),vec3(.24,.68,.82),ln);col=mix(col,mix(lit,td*2.2,ten*.45),min(1.,on*1.2));
+  gE=(mix(vec3(.0,.06,.14),vec3(.2,.72,.86),ln*ln*ln)*(1.-ten*.6)*on*sqrt(on)*(.8+.45*smoothstep(.0,.5,min(t,1.-t)))+vec3(.85,1.,1.)*dash*on*1.7*(1.-ten));gGl=on;
+ }else if(k>28.5){col=vec3(.012,.018,.028);}
+ else if(k>27.5){float s=vQ.x;col=vec3(.01,.017,.027);}
+ else col=vec3(.05,.07,.1);
+ diffuseColor.rgb=col;`).replace('#include <normal_fragment_maps>',`
+ {vec3 dx=dFdx(-vViewPosition),dy=dFdy(-vViewPosition);float hx=dFdx(hs),hy=dFdy(hs);float am=.035;vec3 c1=cross(dy,normal),c2=cross(normal,dx);float det=dot(dx,c1);vec3 gr=sign(det)*(clamp(hx,-1.,1.)*c1+clamp(hy,-1.,1.)*c2);normal=normalize(abs(det)*normal-am*gr);}
+ {float fr=pow(1.-abs(dot(normalize(vViewPosition),normal)),2.6);gE+=vec3(.05,.2,.36)*fr*(.8+on*1.5);}`).replace('#include <emissivemap_fragment>','').replace('vec3 outgoingLight =','totalEmissiveRadiance+=gE;vec3 outgoingLight =').replace('#include <dithering_fragment>','if(uK>.5)gl_FragColor=vec4(gE*(.35+gGl),1.);')};
+ body=new T.SkinnedMesh(geo,flesh);body.frustumCulled=false;body.castShadow=body.receiveShadow=true;scene.add(root);scene.add(body);body.bind(new T.Skeleton(bones,inv),new T.Matrix4());
  const M=(c,r,me,k=1)=>new T.MeshStandardMaterial({color:lin(c),roughness:r,metalness:me,envMap:env,envMapIntensity:k});
  // Bumper plates are rubber, with a paler ring moulded into each face.
  const bump=c=>{const m=M(c,.48,0,.7);m.userData.ring=M('#'+new T.Color(c).lerp(new T.Color('#ffffff'),.17).getHexString(),.42,0,.7);return m};
  const knurl=(rx,ry)=>{const m=M('#c6cbd1',.42,1,1.1);m.bumpMap=knurlMap(rx,ry);m.bumpScale=.09;return m};
- mats={pad:M('#24272b',.4,0,.8),steel:M('#d3d7db',.24,1,1.15),knurl:knurl(12,48),grip:knurl(12,13),bumpA:bump('#b01a10'),bumpB:bump('#1746a0'),bumpC:bump('#dc9f05'),bumpD:bump('#11734a'),iron:M('#34363a',.44,.65),pink:M('#43484e',.4,.6),sun:M('#ffc64d',.5,.1),mat:M('#1c4aa8',.9,0,.45),rub:M('#1d2023',.62,0,.6)};ok=true}
+ mats={pad:M('#24272b',.4,0,.8),steel:M('#d3d7db',.24,1,1.15),knurl:knurl(12,48),grip:knurl(12,13),bumpA:bump('#b01a10'),bumpB:bump('#1746a0'),bumpC:bump('#dc9f05'),bumpD:bump('#11734a'),iron:M('#34363a',.44,.65),pink:M('#43484e',.4,.6),sun:M('#ffc64d',.5,.1),mat:M('#0f2c47',.85,0,.5),rub:M('#1d2023',.62,0,.6)};ok=true}
 const add=(g,m,p=gear)=>{const o=new T.Mesh(g,m);o.castShadow=o.receiveShadow=true;p.add(o);return o};
 const yv=V(0,1,0);
 const rod=(r,m,p)=>add(new T.CylinderGeometry(r,r,1,18),m,p),put=(o,a,b)=>{const d=b.clone().sub(a),l=d.length();o.position.copy(a).addScaledVector(d,.5);o.scale.set(1,Math.max(.01,l),1);o.quaternion.setFromUnitVectors(yv,d.normalize())};
@@ -293,22 +335,21 @@ function build(e,k){
  if(k.band){const o=rod(.9,mats.sun);dyn.push(()=>put(o,out.grip.L,out.grip.R))}
 }
 function apply(p,time){solve(cur,p,time);for(const n of B.bones){bone[n].o.position.copy(bone[n].p);bone[n].o.quaternion.copy(bone[n].q)}dyn.forEach(f=>f(time))}
-function use(id,e){if(id===key)return;key=id;uni.uG.value=0;cur=P3[id]||P3[e.p]||P3.stand;const on=new Set(e.m.split(' ').flatMap(m=>MAP[m]||[m])),w=uni.mA.value;TH.forEach((t,g)=>w[g/3|0].setComponent(g%3,on.has(t)?1:0));build(e,cur);
+function use(id,e){if(id===key)return;key=id;uni.uG.value=0;cur=P3[id]||P3[e.p]||P3.stand;const on=new Set(e.m.split(' ').flatMap(m=>MAP[m]||[m])),w=0;TH.forEach((t,g)=>act[g]=on.has(t)?1:0);build(e,cur);
  ends(cur);const pts=[],ad=v=>pts.push(v.clone());for(const[p,t]of[[0,0],[.5,.25],[1,.5],[.5,.75]]){solve(cur,p,t);for(const n of['handL','handR','f23L','f23R','footL','footR','toeL','toeR','shinL','shinR','pelvis','armL','armR'])ad(bone[n].p);for(const y of[8,20])for(const x of[-8,10])ad(child('head','head').add(V(x,y,0).applyQuaternion(bone.head.q)));for(const s of'LR'){ad(out.grip[s]);ad(bone['foot'+s].p.clone().add(V(0,-9,0)));ad(bone['toe'+s].p.clone().add(V(9,0,0).applyQuaternion(bone['toe'+s].q)))}if(['bar','bback','bhip','big'].includes(e.l)){const g=out.grip.R,R=e.g==='bi'?48:66;for(const z of[-R,R])for(const y of[-15,15])ad(V(g.x,g.y+y,z))}}frame0.pts=pts;frame0.az=(cur.az||38)*rad}
 function shot(w,h,pr,p,t,y,pad){if(w!==W||h!==Hh||ren.getPixelRatio()!==pr){W=w;Hh=h;ren.setPixelRatio(pr);ren.setSize(w,h,false)}apply(p,t);const el=.17,tn=Math.tan(27*rad/2),asp=w/h,view=az=>{const f=V(Math.cos(el)*Math.sin(az),Math.sin(el),Math.cos(el)*Math.cos(az)),r=V(Math.cos(az),0,-Math.sin(az)),u=V().crossVectors(f,r);return{f,r,u}};
  // fit the camera to the points the movement really covers
  const q=view(frame0.az),ex=v=>{let a=1e9,b=-1e9;for(const p of frame0.pts){const d=p.dot(v);if(d<a)a=d;if(d>b)b=d}return[a,b]},X=ex(q.r),Y=ex(q.u),Z=ex(q.f),c=V().addScaledVector(q.r,(X[0]+X[1])/2).addScaledVector(q.u,(Y[0]+Y[1])/2).addScaledVector(q.f,(Z[0]+Z[1])/2),D=Math.max((Y[1]-Y[0])/2/tn,(X[1]-X[0])/2/tn/asp)*1.12*pad+(Z[1]-Z[0])*.32,n=view(frame0.az+y);
  cam.aspect=asp;cam.position.copy(c).addScaledVector(n.f,D);cam.lookAt(c);cam.updateProjectionMatrix();render()}
 const cache={};let mapC,mapK;
-const img=(f,srgb,mip=true)=>new Promise((y,n)=>new T.TextureLoader().load(f,t=>{if(srgb)t.encoding=T.sRGBEncoding;t.anisotropy=8;if(!mip){t.generateMipmaps=false;t.minFilter=T.LinearFilter}y(t)},undefined,n));
-window.Fig3D={P3,az:id=>((P3[id]||P3[(window.EXP||{})[id]]||{}).az||38)*rad,load:async()=>{const[b,bn,br,h,hn,hr,mu]=await Promise.all([img('body.jpg',1),img('body-n.jpg'),img('body-r.jpg'),img('head.jpg',1),img('head-n.jpg'),img('head-r.jpg'),img('muscles.png',0,false)]);tex={body:b,bodyN:bn,bodyR:br,head:h,headN:hn,headR:hr,mus:mu};return Fig3D.ready()},ready:()=>{if(!tex)return false;if(!ok)try{init()}catch(e){return false}return true},el:()=>ren.domElement,yaw:v=>v==null?yaw:yaw=v,down:id=>!!(P3[id]||{}).dn,loop:(id)=>{const k=P3[id]||{};return!!(k.gait||k.spin||k.ac)},
+window.Fig3D={P3,az:id=>((P3[id]||P3[(window.EXP||{})[id]]||{}).az||38)*rad,load:async()=>{const q=await fetch('muscle.gz');if(!q.ok)throw 0;let b=await q.arrayBuffer();if(new Uint8Array(b,0,2)[0]===31)b=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();const n=new DataView(b).getUint32(0,true);tex={b,h:JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n))),o:4+n};return Fig3D.ready()},ready:()=>{if(!tex)return false;if(!ok)try{init()}catch(e){return false}return true},el:()=>ren.domElement,yaw:v=>v==null?yaw:yaw=v,down:id=>!!(P3[id]||{}).dn,loop:(id)=>{const k=P3[id]||{};return!!(k.gait||k.spin||k.ac)},
  draw(id,e,w,h,p,t){watch();use(id,e);shadowSize(w,h);shot(w,h,Math.min(cap,window.devicePixelRatio||1),p,t,yaw,w<h*1.05?1.13:1)},
  thumb(id,e){if(!cache[id]){use(id,e);ct.stale=true;last=0;shot(220,190,1,.8,.1,0,1.02);const c=document.createElement('canvas');c.width=220;c.height=190;c.getContext('2d').drawImage(ren.domElement,0,0);cache[id]=c}return cache[id]},
  // Front and back of the body, greyed out, with each muscle lit by how much it was trained (0 to 1).
- map(w){const k=TH.map(t=>(w[t]||0).toFixed(2)).join();if(mapC&&mapK===k)return mapC;use('map',{p:'map',m:'',l:'',g:''});uni.uG.value=1;floor.visible=false;TH.forEach((t,g)=>uni.mA.value[g/3|0].setComponent(g%3,w[t]||0));
+ map(w){const k=TH.map(t=>(w[t]||0).toFixed(2)).join();if(mapC&&mapK===k)return mapC;use('map',{p:'map',m:'',l:'',g:''});uni.uG.value=1;floor.visible=false;TH.forEach((t,g)=>act[g]=w[t]||0);
   const c=document.createElement('canvas');c.width=680;c.height=600;const x=c.getContext('2d');[0,Math.PI].forEach((y,i)=>{last=0;shot(340,600,1,0,0,y,1);x.drawImage(ren.domElement,i*340,0)});floor.visible=true;key=null;mapK=k;return mapC=c},
  // One film frame with a free camera. load slides the plates on, rain fills the air with plates.
- film(o,w,h){if(!w||!h)return;watch();shadowSize(w,h);const k='f:'+o.id;if(key!==k){FILM=true;key=null;use(o.id,o.e);FILM=false;key=k}uni.uG.value=o.grey||0;if(o.mus)TH.forEach((t,g)=>uni.mA.value[g/3|0].setComponent(g%3,o.mus[t]||0));
+ film(o,w,h){if(!w||!h)return;watch();shadowSize(w,h);const k='f:'+o.id;if(key!==k){FILM=true;key=null;use(o.id,o.e);FILM=false;key=k}uni.uG.value=o.grey||0;if(o.mus)TH.forEach((t,g)=>act[g]=o.mus[t]||0);
   const N=4;for(const[p,s,z,i]of ring){const a=Math.min(1,Math.max(0,(o.load??1)*N-i)),q=1-(1-a)**3;p.visible=a>0;p.position.z=s*(z+(1-q)*190);p.rotation.y=(1-q)*5}
   if(o.rain!=null&&!flock){flock=new T.Group();const m=[mats.bumpA,mats.bumpB,mats.bumpC,mats.bumpD,mats.iron];for(let i=0;i<26;i++){const x=plate([22.5,15,10][i%3],[6,5,4][i%3],m[i%5],flock);x.traverse(o=>o.castShadow=o.receiveShadow=false);x.userData=[i*2.399,95+(i*47%150),(i*83%100)/100,.5+(i*31%10)/14]}scene.add(flock)}
   if(flock){flock.visible=o.rain!=null;if(flock.visible)for(const x of flock.children){const[a,r,y,v]=x.userData;x.position.set(Math.cos(a)*r,330-((y+o.rain*v*.32)%1)*400,Math.sin(a)*r);x.rotation.set(o.rain*v*2+a,a*3+o.rain*v,0);x.scale.setScalar(Math.max(.001,Math.min(1,(x.position.y-60)/45)))}}
@@ -316,5 +357,5 @@ window.Fig3D={P3,az:id=>((P3[id]||P3[(window.EXP||{})[id]]||{}).az||38)*rad,load
   if(o.fit)shot(w,h,pr,o.p,o.t,o.yaw||0,w<h?1.3:1.25);
   else{if(w!==W||h!==Hh||ren.getPixelRatio()!==pr){W=w;Hh=h;ren.setPixelRatio(pr);ren.setSize(w,h,false)}apply(o.p,o.t||0);const A=w/h,D=o.dist*(A<1?Math.min(1.5,.62/A):1),c=V(0,o.ty,0);cam.fov=o.fov;cam.aspect=A;cam.position.set(Math.cos(o.el)*Math.sin(o.az)*D,Math.max(6,o.ty+Math.sin(o.el)*D),Math.cos(o.el)*Math.cos(o.az)*D);cam.lookAt(c);cam.updateProjectionMatrix();render();cam.fov=27}
   if(flock)flock.visible=false;floor.visible=true;cam.clearViewOffset()},
- low(id,e,p,t=0){use(id,e);apply(p,t);body.updateMatrixWorld(true);scene.updateMatrixWorld(true);body.skeleton.update();let m=1e9,w;const v=V();for(let i=0;i<B.n;i++){v.fromBufferAttribute(geo.attributes.position,i);body.boneTransform(i,v);if(v.y<m){m=v.y;w=B.bones[geo.attributes.skinIndex.getX(i)]}}return[+m.toFixed(1),w]}};
+ low(id,e,p,t=0){use(id,e);apply(p,t);body.updateMatrixWorld(true);scene.updateMatrixWorld(true);body.skeleton.update();let m=1e9,w;const v=V();for(let i=0;i<tex.h.v;i++){v.fromBufferAttribute(geo.attributes.position,i);body.boneTransform(i,v);if(v.y<m){m=v.y;w=B.bones[geo.attributes.skinIndex.getX(i)]}}return[+m.toFixed(1),w]}};
 })();

@@ -3,3 +3,6 @@ tests/out/
 __pycache__/
 .wrangler/
 node_modules/
+tools/muscles/bp/
+*.pkl
+muscle.bin

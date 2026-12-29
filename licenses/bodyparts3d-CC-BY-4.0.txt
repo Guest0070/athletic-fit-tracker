@@ -1,0 +1,5 @@
+BodyParts3D, (c) The Database Center for Life Science licensed under CC Attribution 4.0 International
+https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
+https://creativecommons.org/licenses/by/4.0/
+
+Changes: about 75 muscles and bones per side were refitted to another skeleton, enlarged slightly, simplified, mirrored, and given fibre directions and joint weights. The result is muscle.gz.

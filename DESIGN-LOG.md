@@ -19,3 +19,9 @@
 - Laptop: a top menu, a fixed 3D stage on the left and content on the right.
 - 3D: a studio made of light panels for reflections, steel hubs and moulded rings on the plates, knurled bars, shadows where things touch the floor, 2048 px textures, and a muscle tint that keeps the cloth folds. The bar now clears his legs in both deadlifts.
 - No motion or pinning under reduced motion.
+
+**29 December 2026, the muscle body**
+
+- The lifter is now a real man's anatomy: every muscle is its own mesh with its own fibre direction. Working muscles glow ice blue with light running along the fibres.
+- Each muscle's length is measured in every frame, so it thickens as it shortens and burns brighter on the way up than on the way down. Breathing, a slight sway, and lifts that slow at the hard point.
+- The figure always stands on a near-black navy stage (#07121e). Plate colours moved from the backgrounds to the big words, buttons and progress bar.
